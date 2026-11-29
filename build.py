@@ -109,6 +109,7 @@ def md(text):
     h = YT_LIST.sub(yt_grid, h)
     h = YT.sub(yt_embed, h)
     h = re.sub(r'href="(https?://(?!1123junlin\.com)[^"]+)"', r'href="\1" target="_blank" rel="noopener"', h)
+    h = re.sub(r'<p>(<img [^>]*?title="([^"]+)"[^>]*>)</p>', lambda m: f'<figure class="cap">{re.sub(r' title="[^"]*"', '', m.group(1))}<figcaption>{m.group(2)}</figcaption></figure>', h)
     h = h.replace("<img ", '<img loading="lazy" decoding="async" ')
     return h
 
