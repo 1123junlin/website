@@ -27,7 +27,7 @@ SOCIAL = [
 ]
 NAV = [("關於我", "/about/"), ("服務", "/services/"), ("作品", "/portfolio/"),
        ("訪談", "/interview/"), ("文章", "/blog/"),
-       ("常見問題", "/faq/"), ("聯絡", "/#contact")]
+       ("常見問題", "/faq/")]
 PAGE_ORDER = ["about", "services", "portfolio", "interview", "faq"]
 PORTRAIT = "/images/2026/07/20260711-ljl.png"
 # 文章改網址時，舊網址自動轉到新網址
