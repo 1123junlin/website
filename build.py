@@ -140,13 +140,25 @@ def layout(title, desc, body, path, ld=None, image=None, og_type="website"):
             {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}]
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     year = posts[0]["d"][:4] if posts else "2026"
-    if path == "/":
-        foot = f'<footer class="site-foot slim"><div class="wrap"><div>© {year} {PERSON}（JunLin）</div></div></footer>'
-    else:
-        social = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIAL)
-        foot = (f'<footer class="site-foot"><div class="wrap">'
-                f'<div><strong>{PERSON}（JunLin）</strong><br>白袍人生學院特助兼 AI 應用師<br><a href="mailto:{EMAIL}">{EMAIL}</a></div>'
-                f'<ul>{social}</ul><div>© {year} {PERSON}</div></div></footer>')
+    social = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in SOCIAL)
+    navlinks = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in NAV if u != "/#contact")
+    foot = (f'<footer class="site-foot2" id="contact">'
+            f'<section class="foot-cta"><div class="wrap"><p class="eb center"><i></i>Contact</p>'
+            f'<h2>想合作、邀請演講，或聊聊 AI 應用？</h2>'
+            f'<p>如果您想上節目接受訪談、討論 AI 應用開發、邀約講座課程，歡迎來信。</p>'
+            f'<div class="btns center"><a class="btn btn-main" href="mailto:{EMAIL}">寄信聯絡</a><a class="btn btn-ghost" href="/services/">看服務項目</a></div>'
+            f'</div></section>'
+            f'<div class="foot-main"><div class="wrap foot-grid">'
+            f'<div><a class="brand" href="/">JunLin<span>｜AI</span></a><p>白袍人生學院特助兼 AI 應用師。<br>把 AI 落地，變成真正能用的工具。</p></div>'
+            f'<div><h3>網站導覽</h3><ul>{navlinks}</ul></div>'
+            f'<div><h3>聯絡與社群</h3><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>{social}</ul></div>'
+            f'</div><div class="wrap foot-bottom">© {year} {PERSON}（JunLin）</div></div></footer>'
+            f'<a class="totop" href="#main" aria-label="回到頁首">↑</a>')
+    EN = {"/about/": "About", "/services/": "Services", "/portfolio/": "Works", "/interview/": "Interview",
+          "/blog/": "Journal", "/faq/": "FAQ"}
+    eb = EN.get(path) or ("Journal" if re.match(r"^/\d{4}/", path) else "")
+    if eb:
+        body = body.replace('<header class="page-head">', f'<header class="page-head"><p class="eb"><i></i>{eb}</p>', 1)
     return f"""<!doctype html>
 <html lang="zh-Hant-TW">
 <head>
@@ -176,12 +188,19 @@ def layout(title, desc, body, path, ld=None, image=None, og_type="website"):
 <header class="site-head"><div class="wrap">
 <a class="brand" href="/">JunLin<span>｜AI</span></a>
 <nav class="nav-desk" aria-label="主選單"><ul>{nav}</ul></nav>
+<a class="head-cta" href="#contact">聯絡合作</a>
 <details class="nav"><summary class="nav-toggle">選單</summary><ul>{nav}</ul></details>
 </div></header>
 <main id="main">
 {body}
 </main>
 {foot}
+<script>(function(){{var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm||!("IntersectionObserver"in window))return;
+var sel=".sec-head,.pillar,.card,.ab-grid>*,.band-grid>*,.stats,.route,.timeline li,.foot-cta .wrap,.hero .wrap>*,.evt-card,.svc,.ep,.prose>figure,.post-hero";
+var els=document.querySelectorAll(sel);els.forEach(function(e,i){{e.classList.add("rv");e.style.transitionDelay=(i%3)*80+"ms"}});
+var io=new IntersectionObserver(function(es){{es.forEach(function(en){{if(!en.isIntersecting)return;var e=en.target;e.classList.add("in");io.unobserve(e);
+e.querySelectorAll&&e.querySelectorAll("[data-n]").forEach(function(b){{var n=+b.dataset.n,t0=null;function step(ts){{t0=t0||ts;var k=Math.min((ts-t0)/1200,1);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)}}requestAnimationFrame(step)}})}})}},{{rootMargin:"0px 0px -8% 0px"}});
+els.forEach(function(e){{io.observe(e)}});}})();</script>
 </body>
 </html>
 """
@@ -251,7 +270,8 @@ def post_card(p):
     fit = ' style="object-fit:contain"' if p.get("cover_fit") == "contain" else ""
     ph = (f'<div class="ph"><img src="{img}" alt=""{fit} loading="lazy" decoding="async"></div>' if img
           else f'<div class="ph noimg">{esc(p.get("category",""))}</div>')
-    return f'<a class="card" href="{p["path"]}">{ph}<span class="d">{zh_date(p["d"])}</span><h3>{esc(p["title"])}</h3></a>'
+    tag = f'<span class="tag">{esc(p.get("category",""))}</span>' if p.get("category") else ""
+    return f'<a class="card" href="{p["path"]}">{ph}<div class="card-b">{tag}<span class="d">{zh_date(p["d"])}</span><h3>{esc(p["title"])}</h3><span class="go">閱讀文章</span></div></a>'
 
 # ---------- 近期講座（首頁） ----------
 EVENT = {
@@ -266,7 +286,7 @@ EVENT = {
 def event_section():
     e = EVENT
     return f"""<section class="evt" id="event" data-end="{e['hide_after']}" aria-label="近期講座"><div class="wrap">
-  <p class="eyebrow">近期講座</p>
+  <p class="eb"><i></i>近期講座</p>
   <p class="evt-note">課程日期異動到12/3(四) ，將贈送價值NT$3,000 AI 製作短影音的skill，報名請洽<a href="mailto:oth.1123junlin@gmail.com">信箱</a>。</p>
   <a class="evt-card" href="{e['url']}" target="_blank" rel="noopener">
     <span class="evt-img"><img src="{e['image']}" alt="Rex（賴俊燐）主講〈{esc(e['name'])}〉線上直播講座主視覺" width="1080" height="540" decoding="async"></span>
@@ -335,44 +355,56 @@ def home():
   </div>
   <div class="hero-visual">
     <p class="tate" aria-hidden="true">交流合作，說不定會有些火花</p>
-    <figure><img src="{PORTRAIT}" alt="賴俊燐（JunLin）個人照" fetchpriority="high"></figure>
+    <div class="frame"><figure><img src="{PORTRAIT}" alt="賴俊燐（JunLin）個人照" fetchpriority="high"></figure><span class="ph-label">AI 應用師<b>賴俊燐</b></span></div>
   </div>
 </div></section>
 
+<section class="sec about-blk"><div class="wrap ab-grid">
+  <div class="frame ab-ph"><img src="/images/2026/07/20260626_aiteach.jpg" alt="賴俊燐於明志科大 AI 課程現場指導學員" loading="lazy" decoding="async"></div>
+  <div>
+    <p class="eb"><i></i>About</p>
+    <h2>在幕後，把 AI 變成每天用得上的工具</h2>
+    <p>從科技業的課程規劃與專案管理，到醫療教育的幕後營運，我習慣站在策略與執行之間：把課程辦好、把流程理順，也把 AI 放進每天的工作裡。</p>
+    <a class="tlink" href="/about/">關於我 <span aria-hidden="true">→</span></a>
+  </div>
+</div></section>
+
+<section class="stats-sec"><div class="wrap"><div class="stats">
+  <div><b data-n="{len(posts)}">{len(posts)}</b><span>篇文章與課程心得</span></div>
+  <div><b data-n="{len(EPISODES)}">{len(EPISODES)}</b><span>集 SalesWhat 訪談</span></div>
+  <div><b data-n="{len(SERVICES)}">{len(SERVICES)}</b><span>大服務：分享、建構、優化、轉型</span></div>
+</div></div></section>
+
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div><h2>四大服務</h2><p>從分享觀念到實際落地，陪個人與企業走完 AI 導入的每一步。</p></div><a class="more" href="/services/">服務項目</a></div>
+  <div class="sec-head"><div><p class="eb"><i></i>Services</p><h2>四大服務</h2><p>從分享觀念到實際落地，陪個人與企業走完 AI 導入的每一步。</p></div><a class="more" href="/services/">服務項目</a></div>
   <div class="pillars">{"".join(f'<div class="pillar"><span class="ico">{ICONS[i]}</span><h3>{t}</h3><p class="en">{e}</p><p>{d}</p></div>' for t,e,d,i in pillars)}</div>
 </div></section>
 
 <section class="sec tint"><div class="wrap">
-  <div class="sec-head"><div><h2>精選影片</h2><p>2026 明志科大「強化服務業人才韌性計畫」課程紀錄</p></div></div>
-  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kMBMhw4O6xs" title="2026 明志科大強化服務業人才韌性計畫課程紀錄" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-head"><div><h2>活動足跡</h2><p>參與、主持與服務過的課程和活動。</p></div></div>
-  <ol class="timeline">{"".join(f'<li><time>{d}</time><div><h3>{f'<a href="{u}">{esc(t)}</a>' if u else esc(t)}</h3><p>{esc(s)}</p></div></li>' for d,t,s,u in timeline)}</ol>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-head"><div><h2>最新文章</h2><p>課程心得、活動記錄與 AI 應用的觀察。</p></div><a class="more" href="/blog/">全部文章</a></div>
+  <div class="sec-head"><div><p class="eb"><i></i>Journal</p><h2>最新文章</h2><p>課程心得、活動記錄與 AI 應用的觀察。</p></div><a class="more" href="/blog/">全部文章</a></div>
   <div class="cards">{"".join(post_card(p) for p in posts[:6])}</div>
 </div></section>
 
-<section class="sec tint"><div class="wrap">
-  <div class="sec-head"><div><h2>訪談節目</h2><p>AllPlayer Studio 品牌主持，與各領域經營者對談。</p></div><a class="more" href="/interview/">全部訪談</a></div>
-  <ul class="plain">{"".join(f'<li><a href="/interview/"><span class="d">SalesWhat {n}</span><span class="t">{esc(t)}</span></a></li>' for n,t in interviews)}</ul>
+<section class="band"><div class="wrap band-grid">
+  <div class="frame band-ph"><img src="/images/2026/07/20260703_allplay.jpg" alt="賴俊燐於 AllPlayer Studio 錄製 SalesWhat 訪談節目" loading="eager" decoding="async"></div>
+  <div>
+    <p class="eb light"><i></i>Interview</p>
+    <h2>訪談節目</h2>
+    <p>AllPlayer Studio 品牌主持，與各領域經營者對談。</p>
+    <ul class="band-list">{"".join(f'<li><span>SalesWhat {n}</span>{esc(t)}</li>' for n,t in interviews)}</ul>
+    <a class="btn btn-gold" href="/interview/">全部訪談</a>
+  </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div><h2>從這裡開始</h2><p>依你的需求，找到合適的合作方式。</p></div></div>
-  <div class="routes">{"".join(f'<a class="route" href="{u}"><h3>{t}</h3><p>{d}</p><span class="go">{g}</span></a>' for t,d,g,u in routes)}</div>
+  <div class="sec-head"><div><p class="eb"><i></i>Video</p><h2>精選影片</h2><p>2026 明志科大「強化服務業人才韌性計畫」課程紀錄</p></div></div>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kMBMhw4O6xs" title="2026 明志科大強化服務業人才韌性計畫課程紀錄" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 </div></section>
 
-<section class="sec tint" id="contact"><div class="wrap contact">
-  <div class="sec-head"><div><h2>聯絡我</h2><p>如果您想上節目接受訪談、討論 AI 應用開發、邀約講座課程，歡迎來信。</p></div></div>
-  <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a>
-  <ul class="social">{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n,u in SOCIAL)}</ul>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eb"><i></i>Start Here</p><h2>從這裡開始</h2><p>依你的需求，找到合適的合作方式。</p></div></div>
+  <div class="routes">{"".join(f'<a class="route" href="{u}"><h3>{t}</h3><p>{d}</p><span class="go">{g}</span></a>' for t,d,g,u in routes)}</div>
 </div></section>
 """
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/",
@@ -382,7 +414,9 @@ def home():
            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
            "location": {"@type": "VirtualLocation", "url": EVENT["url"]},
            "organizer": {"@type": "Organization", "name": EVENT["org"]},
-           "performer": {"@id": SITE + "/#person"}, "inLanguage": "zh-TW"}]
+           "performer": {"@id": SITE + "/#person"}, "inLanguage": "zh-TW"},
+          {"@context": "https://schema.org", "@type": "ItemList", "name": "最新文章", "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "url": SITE + q["path"], "name": q["title"]} for i, q in enumerate(posts[:6])]}]
     write("/", layout(NAME, DESC, body, "/", ld))
 
 # ---------- 一般頁面 ----------

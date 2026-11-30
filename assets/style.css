@@ -427,3 +427,86 @@ a:hover{color:var(--sora)}
 .prose figure.cap{margin:1.8em 0}
 .prose figure.cap img{display:block;width:100%;height:auto;border-radius:12px}
 .prose figure.cap figcaption{margin-top:10px;font-size:15px;line-height:1.7;color:var(--sub);text-align:center}
+/* ===== 全站風格（參考版型，保留日系清爽配色） ===== */
+.eb{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;font-weight:500;letter-spacing:.2em;color:var(--wakatake);font-family:var(--sans)}
+.eb i{display:inline-block;width:6px;height:16px;background:var(--wakatake);transform:skewX(-20deg);border-radius:1px}
+.eb.center{justify-content:center}
+.eb.light{color:#cfe6da}.eb.light i{background:#cfe6da}
+.page-head .eb{margin-bottom:12px}
+.head-cta{display:inline-block;margin-left:22px;padding:8px 20px;border-radius:999px;background:var(--sora-deep);color:#fff;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.head-cta:hover{background:var(--sora)}
+.site-head .wrap{gap:16px}
+.nav-desk{margin-left:auto}
+@media (max-width:860px){.head-cta{margin-left:auto;padding:7px 14px;font-size:13px}}
+/* 外框裝飾 */
+.frame{position:relative}
+.frame::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--line);border-radius:6px;z-index:-1}
+.hero-visual .frame{width:min(340px,100%)}
+.hero-visual .frame figure{width:100%;border-radius:6px}
+.hero-visual .frame::after{border-color:#b9cfd4}
+.ph-label{position:absolute;top:16px;right:16px;writing-mode:vertical-rl;font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:#fff;background:rgba(34,49,58,.62);padding:14px 8px;border-radius:4px}
+.ph-label b{font-size:22px;margin-top:6px;letter-spacing:.15em}
+/* About */
+.about-blk{border-top:0}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.ab-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.about-blk h2{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.45;letter-spacing:.06em;margin:0 0 18px}
+.about-blk p{color:var(--sub);margin:0 0 22px}
+.tlink{display:inline-flex;gap:8px;align-items:center;color:var(--sora-deep);font-weight:500;text-decoration:none;border-bottom:1px solid var(--sora-deep);padding-bottom:2px}
+.tlink:hover{color:var(--sora);border-color:var(--sora)}
+/* 數字統計 */
+.stats-sec{padding:0 0 80px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(135deg,#eef4f6,#e3edf0);border-radius:14px;padding:40px 24px}
+.stats div{text-align:center;padding:0 12px}
+.stats div+div{border-left:1px solid #c9d8dc}
+.stats b{display:block;font-family:var(--serif);font-size:clamp(40px,5vw,56px);line-height:1.1;color:var(--sora-deep)}
+.stats span{font-size:15px;color:var(--sub)}
+/* 文章卡片 */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 14px 32px rgba(44,93,120,.12);transform:translateY(-2px)}
+.card .ph{border-radius:0;margin:0}
+.card-b{display:flex;flex-direction:column;gap:4px;padding:18px 20px 20px}
+.card .tag{align-self:flex-start;font-size:12px;color:var(--sora-deep);background:var(--mist);border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.card .go{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--sora-deep);display:flex;justify-content:space-between}
+.card .go::after{content:"→"}
+/* 深色區塊 */
+.band{background:linear-gradient(135deg,var(--sora-deep),#24475c);color:#fff;padding:88px 0}
+.band-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.band-ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.band .frame::after{border-color:rgba(255,255,255,.35);z-index:0;pointer-events:none}
+.band-ph img{position:relative;z-index:1}
+.band h2{font-family:var(--serif);font-size:clamp(26px,3vw,34px);margin:0 0 12px;letter-spacing:.06em}
+.band p{color:#d7e6ee;margin:0 0 20px}
+.band-list{list-style:none;margin:0 0 28px;padding:0}
+.band-list li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:16px}
+.band-list span{display:block;font-size:13px;color:#cfe6da;letter-spacing:.08em}
+.btn-gold{background:var(--wakatake);border-color:var(--wakatake);color:#fff}
+.btn-gold:hover{background:#5d9479;border-color:#5d9479;color:#fff}
+/* 頁尾 */
+.site-foot2{margin-top:0}
+.foot-cta{background:var(--mist);padding:72px 0;text-align:center}
+.foot-cta h2{font-family:var(--serif);font-size:clamp(24px,3vw,32px);margin:0 0 12px;letter-spacing:.06em;color:var(--sora-deep)}
+.foot-cta p{color:var(--sub);margin:0 auto 26px;max-width:38em}
+.btns.center{justify-content:center}
+.foot-main{background:var(--surface);border-top:1px solid var(--line);padding:56px 0 0;font-size:15px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot-grid p{color:var(--sub);margin:12px 0 0}
+.foot-grid h3{font-size:15px;margin:0 0 14px;color:var(--ink)}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.foot-grid a{color:var(--sub);text-decoration:none}
+.foot-grid a:hover{color:var(--sora)}
+.foot-bottom{margin-top:44px;padding-top:20px;padding-bottom:28px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
+.totop{position:fixed;right:20px;bottom:20px;z-index:20;width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px rgba(34,49,58,.12);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--sora-deep);font-size:18px}
+@media (max-width:860px){
+  .ab-grid,.band-grid{grid-template-columns:1fr;gap:40px}
+  .frame::after{inset:10px -10px -10px 10px}
+  .stats{grid-template-columns:1fr;padding:20px}
+  .stats div{padding:16px 0}
+  .stats div+div{border-left:0;border-top:1px solid #c9d8dc}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .band{padding:64px 0}
+}
+html,body{overflow-x:clip}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card.rv.in:hover{transform:translateY(-2px)}
