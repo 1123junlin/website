@@ -4,6 +4,8 @@ slug: ai-digital-moat-workshop
 date: 2026-08-30T23:32:00+08:00
 updated: 2026-11-07
 category: 活動記錄
+tags: 數位護城河, AIEO, SEO, Google我的商家, 陳昱傑醫師
+audience: 經營醫療網站的醫師與診所團隊，以及想讓網站被搜尋引擎與 AI 讀懂的人
 url: https://1123junlin.com/2026/08/30/ai-digital-moat-workshop/
 featured_image: /images/2026/08/ENT33-0830-2.jpg
 description: 這場「AI 時代的數位護城河 小班制全天課程」由陳昱傑醫師主講，核心結論是：真正難以被取代的數位護城河，不是仰賴單一工具或短期流量。

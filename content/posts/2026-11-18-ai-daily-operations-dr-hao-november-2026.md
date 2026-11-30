@@ -3,6 +3,8 @@ title: 白袍人生學院 11 月主題月講座心得：讓 AI 進入公司的�
 slug: ai-daily-operations-dr-hao-november-2026
 date: 2026-11-18T23:30:00+08:00
 category: 活動記錄
+tags: AI 導入, 工作流程, 資安分級, 知識庫, 白袍人生學院
+audience: 想讓 AI 進入公司日常的主管、行政與營運人員
 url: https://1123junlin.com/2026/11/18/ai-daily-operations-dr-hao-november-2026/
 featured_image: /images/2026/11/1118-ai-daily-operations-cover.jpg
 cover_fit: contain

@@ -3,6 +3,8 @@ title: 高信任團隊實戰課程心得：卡關早點說、分歧攤開談、�
 slug: high-trust-team-practice-rose-tsou
 date: 2026-11-25T23:30:00+08:00
 category: 活動記錄
+tags: 高信任團隊, 團隊溝通, 鄒開蓮, 專案管理
+audience: 團隊主管、專案管理者與幕後特助，想讓團隊卡關早點說、承諾不漏接的人
 url: https://1123junlin.com/2026/11/25/high-trust-team-practice-rose-tsou/
 featured_image: /images/2026/11/1125-high-trust-team-cover.jpg
 share_image: /images/2026/11/1125-high-trust-team-fb-share.jpg
@@ -131,20 +133,3 @@ AI 不能取代信任，但可以減少讓信任流失的落差。例如把討�
 - [白袍人生學院 11 月主題月講座心得：讓 AI 進入公司的日常](/2026/11/18/ai-daily-operations-dr-hao-november-2026/)
 - [服務：我的設計邏輯](/services/)
 
-## 引用本文
-
-純文字：
-
-    賴俊燐（2026）。高信任團隊實戰課程心得：卡關早點說、分歧攤開談、承諾交給系統。JunLin｜AI。https://1123junlin.com/2026/11/25/high-trust-team-practice-rose-tsou/
-
-Markdown：
-
-    [高信任團隊實戰課程心得：卡關早點說、分歧攤開談、承諾交給系統](https://1123junlin.com/2026/11/25/high-trust-team-practice-rose-tsou/)（賴俊燐，JunLin｜AI，2026）
-
-HTML：
-
-    <a href="https://1123junlin.com/2026/11/25/high-trust-team-practice-rose-tsou/">高信任團隊實戰課程心得：卡關早點說、分歧攤開談、承諾交給系統</a>（賴俊燐，JunLin｜AI，2026）
-
-JSON-LD：
-
-    {"@context":"https://schema.org","@type":"BlogPosting","headline":"高信任團隊實戰課程心得：卡關早點說、分歧攤開談、承諾交給系統","author":{"@type":"Person","name":"賴俊燐"},"datePublished":"2026-11-25","url":"https://1123junlin.com/2026/11/25/high-trust-team-practice-rose-tsou/"}

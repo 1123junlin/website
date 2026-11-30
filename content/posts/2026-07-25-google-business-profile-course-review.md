@@ -4,6 +4,8 @@ slug: google-business-profile-course-review
 date: 2026-07-25T22:16:01+08:00
 updated: 2026-11-07
 category: 活動記錄
+tags: Google我的商家, 診所經營, 評論經營, 白袍人生學院
+audience: 診所經營者與醫療行銷人員，以及想經營 Google 我的商家的在地店家
 url: https://1123junlin.com/2026/07/25/google-business-profile-course-review/
 featured_image: /images/2026/07/ENT33-0725-LN-rotated.jpeg
 description: 今晚參加白袍人生學院的線上課程《Google 我的商家》，最大的收穫是：Google 我的商家不只是曝光工具，更是診所24小時不打烊的信任窗口。

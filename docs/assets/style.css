@@ -510,3 +510,23 @@ html,body{overflow-x:clip}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .card.rv.in:hover{transform:translateY(-2px)}
+/* 文章結構：標籤列、對象、FAQ 收合、引用本文複製 */
+.post-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 16px}
+.post-tags li{font-size:14px;line-height:1.5;color:var(--sora-deep);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px}
+.meta.aud{margin-top:8px;line-height:1.7}
+.prose .faq details{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 12px}
+.prose .faq summary{list-style:none;cursor:pointer;padding:16px 20px 16px 46px;position:relative;font-size:17px;line-height:1.6;font-weight:500}
+.prose .faq summary::-webkit-details-marker{display:none}
+.prose .faq summary::before{content:"+";position:absolute;left:20px;top:14px;font-size:20px;color:var(--sora)}
+.prose .faq details[open] summary::before{content:"−"}
+.prose .faq .faq-a{padding:0 20px 6px 46px}
+.prose .faq .faq-a>:first-child{margin-top:0}
+.cite-article{margin-top:3em;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--sora);border-radius:0 14px 14px 0;padding:8px 24px 20px}
+.prose .cite-article h2{margin:.6em 0 .4em}
+.cite-note{font-size:15px;color:var(--sub)}
+.cite-row{margin-top:18px}
+.cite-row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cite-label{font-size:15px;font-weight:500;color:var(--sora-deep)}
+.cite-copy{font:inherit;font-size:14px;color:var(--sora-deep);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 16px;cursor:pointer}
+.cite-copy:hover{border-color:var(--sora)}
+.prose .cite-value{margin:0;font-size:14px}

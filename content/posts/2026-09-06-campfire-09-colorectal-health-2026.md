@@ -3,6 +3,8 @@ title: 從白袍人生學院篝火計畫 09 聚到「來日方腸」：從線上
 slug: campfire-09-colorectal-health-2026
 date: 2026-09-06T15:59:56+08:00
 category: 活動記錄
+tags: 篝火計畫, 來日方腸, 陳致一醫師, 跨界學習, 醫學研討會
+audience: 對醫學研討會與跨界學習有興趣的醫療與非醫療工作者
 url: https://1123junlin.com/2026/09/06/campfire-09-colorectal-health-2026/
 featured_image: /images/2026/09/72A2C5AD-76C7-46DC-91BA-B57196B859D7.jpg
 description: 白袍人生學院「篝火計畫09聚」邀請陳致一醫師分享，促成我參與2026「來日方腸」醫學研討會，從醫療溝通、病患體驗、診所經營與醫療法律，看見跨界學習的價值。

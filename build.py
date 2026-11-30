@@ -622,9 +622,50 @@ def faq_pairs(text):
 
 SKIP_TOC = ("延伸閱讀", "參考來源", "參考與延伸閱讀")
 
+def split_list(s):
+    return [x.strip() for x in re.split(r'[,，、]', s or "") if x.strip()]
+
+FAQ_H2 = re.compile(r'(<h2 id="[^"]*">[^<]*常見問題[^<]*</h2>)(.*?)(?=<h2 |\Z)', re.S)
+
+def faq_accordion(content):
+    """文章的「常見問題」段落：每個問題收合起來，點開才看到答案。"""
+    def conv(m):
+        head, rest = m.group(1), m.group(2)
+        parts = re.split(r'<h3 id="[^"]*">(.*?)</h3>', rest)
+        if len(parts) < 3:
+            return m.group(0)
+        items = "".join(f'<details><summary>{q}</summary><div class="faq-a">{a.strip()}</div></details>'
+                        for q, a in zip(parts[1::2], parts[2::2]))
+        return f'<section class="faq">{head}{parts[0].strip()}{items}</section>'
+    return FAQ_H2.sub(conv, content)
+
+def cite_section(p):
+    """引用本文：每種格式旁邊都有「複製」按鈕。"""
+    url, t, y = SITE + p["path"], p["title"], p["d"][:4]
+    ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": t,
+                     "author": {"@type": "Person", "name": PERSON}, "datePublished": p["d"], "url": url},
+                    ensure_ascii=False, separators=(",", ":"))
+    rows = [
+        ("內文引用句", f"本文引用白袍人生學院特助兼 AI 應用師{PERSON}（JunLin）的個人網站文章〈{t}〉：{url}"),
+        ("純文字", f"{PERSON}（{y}）。{t}。{NAME}。{url}"),
+        ("Markdown", f"[{t}]({url})（{PERSON}，{NAME}，{y}）"),
+        ("HTML", f'<a href="{url}">{t}</a>（{PERSON}，{NAME}，{y}）'),
+        ("JSON-LD（結構化資料）", ld),
+    ]
+    rh = "".join(f'<div class="cite-row"><div class="cite-row-head"><span class="cite-label">{esc(k)}</span>'
+                 f'<button type="button" class="cite-copy">複製</button></div><pre class="cite-value">{esc(v)}</pre></div>'
+                 for k, v in rows)
+    return (f'<section class="cite-article" aria-labelledby="cite-h"><h2 id="cite-h">引用本文</h2>'
+            f'<p class="cite-note">歡迎轉載或引用本文觀點，請註明出處並附上原文連結。以下格式可直接複製使用；也歡迎來信告知您的引用，讓好內容互相串連。</p>{rh}</section>')
+
+CITE_JS = """<script>document.querySelectorAll('.cite-copy').forEach(function(b){b.addEventListener('click',function(){var t=b.closest('.cite-row').querySelector('.cite-value').textContent;function ok(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1600)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}})})</script>"""
+
 def post(p):
     feat = p.get("featured_image", "").replace("https://1123junlin.com/wp-content/uploads/", "/images/")
-    content = md(p["body"])
+    content = faq_accordion(md(p["body"]))
+    tags = split_list(p.get("tags"))
+    tagrow = f'<ul class="post-tags" aria-label="文章標籤">{"".join(f"<li>{esc(t)}</li>" for t in tags)}</ul>' if tags else ""
+    aud = f'<p class="meta aud">對象：{esc(p["audience"])}</p>' if p.get("audience") else ""
     heads = [(i, re.sub(r'<[^>]+>', '', h)) for i, h in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)]
     toc = "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h in heads if not h.startswith(SKIP_TOC))
     updated = p.get("updated")
@@ -634,11 +675,11 @@ def post(p):
     tocbox = f'<nav class="toc" aria-label="本文目錄"><details open><summary>本文目錄</summary><ol{' class="toc-num"' if any(re.match(r'\d+\. ', h) for _, h in heads) else ''}>{toc}</ol></details></nav>' if len(heads) >= 3 else ""
     body = f"""<div class="wrap"><header class="page-head">
 <p class="crumb"><a href="/">首頁</a> › <a href="/blog/">文章</a> › {esc(p.get("category",""))}</p>
-<h1>{esc(p["title"])}</h1>
+{tagrow}<h1>{esc(p["title"])}</h1>
 <p class="meta"><time datetime="{p["date"]}">{zh_date(p["d"])}</time>{upd}<span class="tag">{esc(p.get("category",""))}</span>　作者 <a href="/about/" rel="author">{PERSON}（JunLin）</a></p>
-</header>
+{aud}</header>
 <div class="post-top">{summary}{tocbox}</div>{hero}
-<article class="prose">{content}</article>
+<article class="prose">{content}{cite_section(p)}</article>{CITE_JS}
 <aside class="author" aria-label="作者介紹">
 <img src="{PORTRAIT}" alt="{PERSON}（JunLin）" loading="lazy">
 <div><p class="author-h">作者　<a href="/about/" rel="author">{PERSON}（JunLin）</a></p>
@@ -658,6 +699,10 @@ def post(p):
            "isPartOf": {"@type": "Blog", "name": NAME, "url": SITE + "/blog/"}}
     if img:
         art["image"] = SITE + img
+    if tags:
+        art["keywords"] = tags
+    if p.get("audience"):
+        art["audience"] = {"@type": "Audience", "audienceType": p["audience"]}
     ld = [art]
     qa = faq_pairs(p["body"])
     if qa:

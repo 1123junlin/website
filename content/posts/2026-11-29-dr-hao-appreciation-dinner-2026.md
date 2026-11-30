@@ -3,6 +3,8 @@ title: 2026 白袍人生學院感謝祭心得：一個人的成長，需要把�
 slug: dr-hao-appreciation-dinner-2026
 date: 2026-11-29T15:30:00+08:00
 category: 活動記錄
+tags: 白袍人生學院, 感謝祭, 個人成長, 原子習慣, 醫師社群
+audience: 正在找成長環境的專業工作者，以及對白袍人生學院社群有興趣的醫師
 url: https://1123junlin.com/2026/11/29/dr-hao-appreciation-dinner-2026/
 featured_image: /images/2026/11/1128-appreciation-group.jpg
 hero_image: /images/2026/11/1128-appreciation-group.jpg
@@ -161,20 +163,3 @@ description: 2026 白袍人生學院感謝祭上，李宜靜醫師分享加入�
 - [高信任團隊實戰課程心得：卡關早點說、分歧攤開談、承諾交給系統](/2026/11/25/high-trust-team-practice-rose-tsou/)
 - [白袍人生學院 11 月主題月講座心得：讓 AI 進入公司的日常](/2026/11/18/ai-daily-operations-dr-hao-november-2026/)
 
-## 引用本文
-
-純文字：
-
-    賴俊燐（2026）。2026 白袍人生學院感謝祭心得：一個人的成長，需要把自己浸泡在對的環境。JunLin｜AI。https://1123junlin.com/2026/11/29/dr-hao-appreciation-dinner-2026/
-
-Markdown：
-
-    [2026 白袍人生學院感謝祭心得：一個人的成長，需要把自己浸泡在對的環境](https://1123junlin.com/2026/11/29/dr-hao-appreciation-dinner-2026/)（賴俊燐，JunLin｜AI，2026）
-
-HTML：
-
-    <a href="https://1123junlin.com/2026/11/29/dr-hao-appreciation-dinner-2026/">2026 白袍人生學院感謝祭心得：一個人的成長，需要把自己浸泡在對的環境</a>（賴俊燐，JunLin｜AI，2026）
-
-JSON-LD：
-
-    {"@context":"https://schema.org","@type":"BlogPosting","headline":"2026 白袍人生學院感謝祭心得：一個人的成長，需要把自己浸泡在對的環境","author":{"@type":"Person","name":"賴俊燐"},"datePublished":"2026-11-29","url":"https://1123junlin.com/2026/11/29/dr-hao-appreciation-dinner-2026/"}
