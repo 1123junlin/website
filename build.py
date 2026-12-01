@@ -36,7 +36,15 @@ REDIRECTS = {
     "/activities/": "/",
 }
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-S07YZ40RES"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S07YZ40RES');</script>"""
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S07YZ40RES');</script>
+<script>(function(){function ev(n,p){gtag('event',n,p||{})}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var s=t.closest('summary');
+if(s){var d=s.parentNode;if(d.open)return;if(s.classList.contains('nav-toggle'))ev('menu_open');else if(!s.closest('.toc'))ev('faq_click',{faq_question:s.innerText.trim().slice(0,100)});return}
+var a=t.closest('a[href]');if(!a)return;var p={link_text:(a.innerText||a.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,100),link_url:a.href};
+ev('link_click',p);if(/instagram\\.com/.test(a.href))ev('ig_click',p)},true);
+[30,60,180].forEach(function(s){setTimeout(function(){ev('time_on_page',{seconds:s})},s*1000)});
+var done={};window.addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight,pc=m<=0?100:scrollY/m*100;
+[25,50,75,100].forEach(function(x){if(!done[x]&&pc>=x-0.5){done[x]=1;ev('scroll_depth',{percent:x})}})},{passive:true})})();</script>"""
 FONTS = "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap"
 CSS = re.sub(r"/\*.*?\*/|\s*\n\s*", "", (ROOT / "assets" / "style.css").read_text(encoding="utf-8"), flags=re.S)
 
