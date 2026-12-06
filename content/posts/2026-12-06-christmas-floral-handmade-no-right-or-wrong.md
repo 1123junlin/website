@@ -90,7 +90,7 @@ description: 參加恩熙花藝美學的聖誕花藝課，從綠色枝葉打底�
 
 <div class="short-video"><iframe src="https://www.youtube-nocookie.com/embed/rfhkytufTcs" title="聖誕花藝課短影音：手作沒有對錯，只有你的樣子" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 
-[在 YouTube 觀看短影音](https://youtube.com/shorts/rfhkytufTcs)
+<p class="short-link"><a href="https://youtube.com/shorts/rfhkytufTcs">在 YouTube 觀看短影音</a></p>
 
 ## 5. 把「沒有對錯」帶回日常
 
