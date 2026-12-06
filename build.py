@@ -34,6 +34,7 @@ PORTRAIT = "/images/2026/07/20260711-ljl.png"
 REDIRECTS = {
     "/2026/11/19/ai-daily-operations-dr-hao-november-2026/": "/2026/11/18/ai-daily-operations-dr-hao-november-2026/",
     "/activities/": "/",
+    "/2026/12/06/christmas-floral-handmade-no-right-or-wrong/": "/2026/12/05/christmas-floral-handmade-no-right-or-wrong/",
 }
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-S07YZ40RES"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S07YZ40RES');</script>

@@ -1,9 +1,9 @@
 ---
 title: 聖誕花藝課心得：手作沒有對錯，只有你的樣子
 slug: christmas-floral-handmade-no-right-or-wrong
-date: 2026-12-06T12:00:00+08:00
+date: 2026-12-05T21:00:00+08:00
 category: 生活
-url: https://1123junlin.com/2026/12/06/christmas-floral-handmade-no-right-or-wrong/
+url: https://1123junlin.com/2026/12/05/christmas-floral-handmade-no-right-or-wrong/
 featured_image: /images/2026/12/1205-floral-cover.jpg
 hero_image: /images/2026/12/1205-floral-cover.jpg
 hero_caption: 在恩熙花藝美學的聖誕花藝課，完成屬於自己的聖誕花樹
