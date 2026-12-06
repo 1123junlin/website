@@ -137,9 +137,8 @@ description: 在閱讀星世界的線上直播，和不小王子一起陪 AI 新
 
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/2y0HQl7OGp4" title="閱讀星世界｜AI 工具這麼多，我該從哪個開始？直播回放" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 
+<p class="video-cap">當次活動 DM（原訂 11/26，後改期至 12/3）</p>
 <p class="short-link"><a href="https://youtube.com/live/2y0HQl7OGp4?feature=share">在 YouTube 觀看直播回放</a></p>
-
-![閱讀星世界活動 DM：AI 工具這麼多，我該從哪個開始？主講人 Rex](/images/2026/12/1203-ai-newbie-dm.jpg "當次活動 DM（原訂 11/26，後改期至 12/3）")
 
 ## 9. 下一場：不會剪片也沒關係，用 AI 做出一支能發的短影音
 

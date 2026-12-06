@@ -655,3 +655,5 @@ html,body{overflow-x:clip}
 .prose .fw-tags li{margin:0;background:var(--mist);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--sora-deep)}
 @media (max-width:640px){.prose .fwall{padding:14px}.fw-quotes{columns:1}.fw-grid{grid-template-columns:1fr}.fw-stats b{font-size:28px}}
 .fw-stats b small{font-size:.5em;color:var(--sub);font-weight:500;margin-left:2px}
+.prose .video-cap{text-align:center;font-size:15px;color:var(--sub);margin:12px 0 0}
+.prose .video-cap+.short-link{margin-top:4px}
