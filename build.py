@@ -718,19 +718,76 @@ def post(p):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
     write(p["path"], layout(p["title"], p.get("description", DESC), body, p["path"], ld, p.get("share_image") or img, "article"))
 
+CAT_INFO = {
+    "活動記錄": ("EVENTS", "課程、講座與活動的心得紀錄"),
+    "知識觀點": ("INSIGHTS", "AI 應用、工具與實用資訊整理"),
+    "生活": ("LIFE", "工作之外的體驗與觀察"),
+}
+
 def blog():
-    rows, year = [], None
+    from collections import Counter
+    cnt = Counter(p.get("category", "") for p in posts)
+    cats = "".join(
+        f'<button type="button" class="acat" data-cat="{esc(c)}"><span class="acat-en">{CAT_INFO.get(c, ("", ""))[0]}</span>'
+        f'<span class="acat-t">{esc(c)}</span><span class="acat-d">{CAT_INFO.get(c, ("", ""))[1]}</span><span class="acat-n">{n} 篇 →</span></button>'
+        for c, n in sorted(cnt.items(), key=lambda x: -x[1]) if c)
+    items = []
     for p in posts:
-        y = p["d"][:4]
-        if y != year:
-            if year: rows.append("</ul>")
-            rows.append(f'<h2 class="year">{y}</h2><ul class="plain">')
-            year = y
-        rows.append(f'<li><a href="{p["path"]}"><span class="d">{zh_date(p["d"])[5:]}</span>'
-                    f'<span class="t"><span class="tag">{esc(p.get("category",""))}</span>{esc(p["title"])}</span></a></li>')
-    rows.append("</ul>")
-    body = f'<div class="wrap"><header class="page-head"><h1>文章</h1><p class="meta">共 {len(posts)} 篇：活動記錄、知識觀點與生活。</p></header><div style="padding-bottom:80px">{"".join(rows)}</div></div>'
-    write("/blog/", layout("文章", "賴俊燐（JunLin）的課程心得、活動記錄與 AI 應用觀察。", body, "/blog/"))
+        img = p.get("featured_image", "").replace("https://1123junlin.com/wp-content/uploads/", "/images/") or first_img(p["body"])
+        fit = ' class="fit"' if p.get("cover_fit") == "contain" else ""
+        ph = f'<span class="ai-ph"><img src="{img}" alt=""{fit} loading="lazy" decoding="async"></span>' if img else ""
+        upd = f'<span>・更新：{p["updated"][:10].replace("-", "/")}</span>' if p.get("updated") else ""
+        q = esc((p["title"] + " " + p.get("description", "") + " " + p.get("category", "")).lower())
+        items.append(f'<li class="aitem" data-cat="{esc(p.get("category",""))}" data-q="{q}"><a href="{p["path"]}">{ph}'
+                     f'<span class="ai-b"><span class="ai-meta"><b>{esc(p.get("category",""))}</b><span>・發布：{p["d"].replace("-", "/")}</span>{upd}</span>'
+                     f'<span class="ai-t">{esc(p["title"])}</span><span class="ai-d">{esc(p.get("description",""))}</span></span></a></li>')
+    body = f"""<section class="art-hero"><div class="wrap">
+<p class="eb light"><i></i>Journal｜文章總覽</p>
+<h1>把每一次學習，<em>寫成能分享的筆記</em></h1>
+<p class="art-sub">從課程心得到 AI 應用整理，選一個分類，或直接搜尋。</p>
+<label class="art-search"><span>搜尋全部 {len(posts)} 篇文章</span>
+<input type="search" id="aq" placeholder="例如：AI、課程心得、白袍人生學院" autocomplete="off"></label>
+</div></section>
+<section class="art-cats"><div class="wrap"><div class="acats">{cats}</div></div></section>
+<section class="art-list"><div class="wrap">
+<div class="al-head"><div><h2 id="al-title">全部文章</h2><p>依發布時間，由新到舊</p></div><p class="al-count" id="al-count">共 {len(posts)} 篇</p></div>
+<p class="al-reset" id="al-reset" hidden><button type="button">✕ 清除篩選，看全部文章</button></p>
+<ul class="aitems" id="aitems">{"".join(items)}</ul>
+<p class="al-empty" id="al-empty" hidden>找不到相關文章，換個關鍵字試試。</p>
+<nav class="al-pager" id="al-pager" aria-label="文章分頁"></nav>
+</div></section>
+<script>(function(){{
+var PER=10,page=1,cat="",q="",list=[].slice.call(document.querySelectorAll(".aitem")),
+pager=document.getElementById("al-pager"),cnt=document.getElementById("al-count"),ttl=document.getElementById("al-title"),
+empty=document.getElementById("al-empty"),reset=document.getElementById("al-reset"),inp=document.getElementById("aq"),
+cats=[].slice.call(document.querySelectorAll(".acat"));
+function render(){{
+ var hit=list.filter(function(li){{return (!cat||li.dataset.cat===cat)&&(!q||li.dataset.q.indexOf(q)>-1);}});
+ var pages=Math.max(1,Math.ceil(hit.length/PER)); if(page>pages)page=pages;
+ list.forEach(function(li){{li.hidden=true;}});
+ hit.slice((page-1)*PER,page*PER).forEach(function(li){{li.hidden=false;}});
+ cnt.textContent="共 "+hit.length+" 篇"+(pages>1?"・第 "+((page-1)*PER+1)+"–"+Math.min(page*PER,hit.length)+" 篇":"");
+ ttl.textContent=cat?cat:(q?"搜尋結果":"全部文章");
+ empty.hidden=hit.length>0; reset.hidden=!(cat||q);
+ cats.forEach(function(b){{b.classList.toggle("on",b.dataset.cat===cat);}});
+ var h="";
+ if(pages>1){{
+  h+='<button type="button" data-p="'+(page-1)+'"'+(page<2?" disabled":"")+'>← 上一頁</button><span class="pg-n">';
+  for(var i=1;i<=pages;i++)h+='<button type="button" data-p="'+i+'"'+(i===page?' class="on" aria-current="page"':'')+'>'+i+'</button>';
+  h+='</span><button type="button" data-p="'+(page+1)+'"'+(page>=pages?" disabled":"")+'>下一頁 →</button>';
+ }}
+ pager.innerHTML=h;
+}}
+pager.addEventListener("click",function(e){{var b=e.target.closest("button[data-p]");if(!b||b.disabled)return;page=+b.dataset.p;render();document.getElementById("al-title").scrollIntoView({{behavior:"smooth",block:"start"}});}});
+cats.forEach(function(b){{b.addEventListener("click",function(){{cat=(cat===b.dataset.cat)?"":b.dataset.cat;page=1;render();ttl.scrollIntoView({{behavior:"smooth",block:"start"}});}});}});
+inp.addEventListener("input",function(){{q=inp.value.trim().toLowerCase();page=1;render();}});
+reset.querySelector("button").addEventListener("click",function(){{cat="";q="";inp.value="";page=1;render();}});
+render();
+}})();</script>"""
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "文章總覽", "url": SITE + "/blog/",
+           "mainEntity": {"@type": "ItemList", "itemListElement": [
+               {"@type": "ListItem", "position": i + 1, "url": SITE + q["path"], "name": q["title"]} for i, q in enumerate(posts)]}}]
+    write("/blog/", layout("文章總覽", "賴俊燐（JunLin）的課程心得、活動記錄與 AI 應用觀察，可依分類瀏覽或搜尋。", body, "/blog/", ld))
 
 # ---------- 圖片（縮圖壓縮，檔名與路徑不變） ----------
 def images():
