@@ -657,3 +657,4 @@ html,body{overflow-x:clip}
 .fw-stats b small{font-size:.5em;color:var(--sub);font-weight:500;margin-left:2px}
 .prose .video-cap{text-align:center;font-size:15px;color:var(--sub);margin:12px 0 0}
 .prose .video-cap+.short-link{margin-top:4px}
+.short-video.ig{aspect-ratio:auto;height:640px;background:#fff;border:1px solid var(--line)}

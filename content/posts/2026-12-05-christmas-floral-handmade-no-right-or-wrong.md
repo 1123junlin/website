@@ -88,9 +88,9 @@ description: 參加恩熙花藝美學的聖誕花藝課，從綠色枝葉打底�
 
 整堂課的過程，我剪成了一支短影音，從打底、插花到點綴滿天星都在裡面：
 
-<div class="short-video"><iframe src="https://www.youtube-nocookie.com/embed/rfhkytufTcs" title="聖誕花藝課短影音：手作沒有對錯，只有你的樣子" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+<div class="short-video ig"><iframe src="https://www.instagram.com/p/DgkujMeplDj/embed" title="聖誕花藝課短影音：手作沒有對錯，只有你的樣子" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 
-<p class="short-link"><a href="https://youtube.com/shorts/rfhkytufTcs">在 YouTube 觀看短影音</a></p>
+<p class="short-link"><a href="https://www.instagram.com/p/DgkujMeplDj/">在 Instagram 觀看短影音</a></p>
 
 ## 5. 把「沒有對錯」帶回日常
 
@@ -116,7 +116,7 @@ description: 參加恩熙花藝美學的聖誕花藝課，從綠色枝葉打底�
 
 - 主辦單位：[恩熙花藝美學](https://www.instagram.com/nclove_wish/)
 - 創辦人：[恩熙](https://www.instagram.com/growithncy/)
-- 短影音：[YouTube Shorts](https://youtube.com/shorts/rfhkytufTcs)
+- 短影音：[Instagram](https://www.instagram.com/p/DgkujMeplDj/)
 
 課程於 2026 年 12 月 5 日（五）在桃園舉行，照片為課堂現場拍攝；書中金句的中文為筆者翻譯，並附上英文原文。
 
