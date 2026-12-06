@@ -378,9 +378,9 @@ def home():
 </div></section>
 
 <section class="stats-sec"><div class="wrap"><div class="stats">
-  <div><b data-n="{len(posts)}">{len(posts)}</b><span>篇文章與課程心得</span></div>
-  <div><b data-n="{len(EPISODES)}">{len(EPISODES)}</b><span>集 SalesWhat 訪談</span></div>
-  <div><b data-n="{len(SERVICES)}">{len(SERVICES)}</b><span>大服務：分享、建構、優化、轉型</span></div>
+  <div><b data-n="{len(posts)}">{len(posts)}</b><span><i class="lg">篇文章與課程心得</i><i class="sm">篇文章</i></span></div>
+  <div><b data-n="{len(EPISODES)}">{len(EPISODES)}</b><span><i class="lg">集 SalesWhat 訪談</i><i class="sm">集訪談</i></span></div>
+  <div><b data-n="{len(SERVICES)}">{len(SERVICES)}</b><span><i class="lg">大服務：分享、建構、優化、轉型</i><i class="sm">大服務</i></span></div>
 </div></div></section>
 
 <section class="sec"><div class="wrap">

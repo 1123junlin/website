@@ -554,3 +554,13 @@ html,body{overflow-x:clip}
   .pillar .en{font-size:12px;margin:2px 0 6px}
   .pillar p{font-size:14px;line-height:1.6}
 }
+/* 數字統計：手機版改為一排三格 */
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(3,1fr);padding:22px 8px}
+  .stats div{padding:0 6px}
+  .stats div+div{border-top:0;border-left:1px solid #c9d8dc}
+  .stats b{font-size:36px}
+  .stats span{display:block;font-size:13px;line-height:1.5;margin-top:4px}
+}
+.stats i{font-style:normal}.stats .sm{display:none}
+@media (max-width:860px){.stats .lg{display:none}.stats .sm{display:inline}.stats span{font-size:14px}}
