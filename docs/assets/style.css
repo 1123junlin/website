@@ -543,3 +543,14 @@ html,body{overflow-x:clip}
 .short-video iframe{width:100%;height:100%;border:0;display:block}
 .prose .short-link{text-align:center;margin-top:12px}
 .card .ph{aspect-ratio:16/9}
+/* 四大服務：手機版改為 2×2 精簡卡片 */
+@media (max-width:520px){
+  .sec-head .more{margin-top:4px}
+  .pillars{grid-template-columns:1fr 1fr;gap:12px;border-top:0;margin-top:8px}
+  .pillar,.pillar+.pillar{padding:16px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+  .pillar .ico{width:44px;height:44px;margin-bottom:10px}
+  .pillar .ico svg{width:24px;height:24px}
+  .pillar h3{font-size:19px;margin:0}
+  .pillar .en{font-size:12px;margin:2px 0 6px}
+  .pillar p{font-size:14px;line-height:1.6}
+}
