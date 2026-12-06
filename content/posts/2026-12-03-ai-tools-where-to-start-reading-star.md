@@ -137,7 +137,7 @@ description: 在閱讀星世界的線上直播，和不小王子一起陪 AI 新
 
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/2y0HQl7OGp4" title="閱讀星世界｜AI 工具這麼多，我該從哪個開始？直播回放" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
 
-<p class="video-cap">當次活動 DM（原訂 11/26，後改期至 12/3）</p>
+<p class="video-cap">當次活動 DM（原訂 11/26，後改期至 12/3）｜<a href="https://hypelink.app/@xlittleprince/events/reading-star-ai-rex-20261126">活動詳細資訊</a></p>
 <p class="short-link"><a href="https://youtube.com/live/2y0HQl7OGp4?feature=share">在 YouTube 觀看直播回放</a></p>
 
 ## 9. 下一場：不會剪片也沒關係，用 AI 做出一支能發的短影音
@@ -167,6 +167,7 @@ description: 在閱讀星世界的線上直播，和不小王子一起陪 AI 新
 - 主辦：閱讀星世界
 - 主持：[不小王子](https://xlittleprince1111.com/site/articles/20261203-ai-start)
 - 主講：Rex（賴俊燐）
+- 活動頁面：[活動詳細資訊](https://hypelink.app/@xlittleprince/events/reading-star-ai-rex-20261126)
 
 文中圖片取自我當天的直播簡報；書中金句的中文為筆者翻譯，並附上英文原文。
 
