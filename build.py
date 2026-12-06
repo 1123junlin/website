@@ -285,7 +285,7 @@ def post_card(p):
 # ---------- 近期講座（首頁） ----------
 EVENT = {
     "name": "AI 工具這麼多，我該從哪個開始？從零入門到個人化 AI 助手",
-    "url": "https://www.accupass.com/event/2610270616091929409210",
+    "url": "https://hypelink.app/@xlittleprince/events/reading-star-ai-rex-20261126",
     "image": "https://static.accupass.com/eventbanner/2610270616391181758718.jpg",
     "start": "2026-11-26T21:00:00+08:00", "end": "2026-11-26T22:00:00+08:00", "hide_after": "2026-12-03T23:59:00+08:00",
     "when": "2026／11／26（四）21:00–22:00",

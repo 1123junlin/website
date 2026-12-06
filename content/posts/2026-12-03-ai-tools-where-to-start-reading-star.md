@@ -145,7 +145,7 @@ description: 在閱讀星世界的線上直播，和不小王子一起陪 AI 新
 
 這場直播最後，我現場示範了用 AI 剪短影音，很多人在聊天室留言說「想學」。所以下一場，我們把它完整展開。
 
-<a class="next-evt" href="https://www.accupass.com/event/2612040223396317150160?utm_source=web&utm_medium=search_result_rex&utm_campaign=accu_e_" target="_blank" rel="noopener"><img src="https://static.accupass.com/eventbanner/2612040224164551850490.jpg" alt="閱讀星世界下一場直播：不會剪片也沒關係，用 AI 做出一支能發的短影音，主講 Rex" loading="lazy"><span class="ne-b"><span class="ne-t">不會剪片也沒關係：用 AI 做出一支能發的短影音</span><span class="ne-m">2027／1／7（四）21:00–22:00｜YouTube 線上直播｜主持：不小王子</span><span class="btn btn-main">立即報名</span></span></a>
+<a class="next-evt" href="https://hypelink.app/@xlittleprince/events/reading-star-ai-video-rex-20270107" target="_blank" rel="noopener"><img src="https://static.accupass.com/eventbanner/2612040224164551850490.jpg" alt="閱讀星世界下一場直播：不會剪片也沒關係，用 AI 做出一支能發的短影音，主講 Rex" loading="lazy"><span class="ne-b"><span class="ne-t">不會剪片也沒關係：用 AI 做出一支能發的短影音</span><span class="ne-m">2027／1／7（四）21:00–22:00｜YouTube 線上直播｜主持：不小王子</span><span class="btn btn-main">立即報名</span></span></a>
 
 | 這一集會聊 |
 |---|
