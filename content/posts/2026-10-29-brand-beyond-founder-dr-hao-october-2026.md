@@ -2,6 +2,7 @@
 title: 白袍人生學院 10 月品牌月講座心得：個人品牌要專注「留量」，品牌才能走得比創辦人更遠
 slug: brand-beyond-founder-dr-hao-october-2026
 date: 2026-10-29T01:06:15+08:00
+cover_fit: contain
 category: 活動記錄
 tags: 個人品牌, 留量, 謝玠揚博士, 沈瑞斌醫師, 白袍人生學院
 audience: 想經營個人品牌的醫師與專業工作者
