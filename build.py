@@ -35,6 +35,10 @@ REDIRECTS = {
     "/2026/11/19/ai-daily-operations-dr-hao-november-2026/": "/2026/11/18/ai-daily-operations-dr-hao-november-2026/",
     "/activities/": "/",
     "/2026/12/06/christmas-floral-handmade-no-right-or-wrong/": "/2026/12/05/christmas-floral-handmade-no-right-or-wrong/",
+    "/2026/07/25/ent33/": "/2026/07/25/google-business-profile-course-review/",
+    "/2026/08/30/ent33-3/": "/2026/08/30/ai-digital-moat-workshop/",
+    "/2026/09/02/從科技業看-dyson-camerajet：當-ai-從提醒走向執行，智慧牙刷正/": "/2026/09/02/dyson-camerajet-ai-toothbrush/",
+    "/2026/10/16/short-video-ip-strategy-course-notes/": "/2026/10/15/short-video-ip-strategy-course-notes/",
 }
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-S07YZ40RES"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S07YZ40RES');</script>
