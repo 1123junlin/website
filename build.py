@@ -31,6 +31,13 @@ NAV = [("關於我", "/about/"), ("服務", "/services/"), ("作品", "/portfoli
 PAGE_ORDER = ["about", "services", "portfolio", "interview", "faq"]
 PORTRAIT = "/images/2026/07/20260711-ljl.png"
 # 文章改網址時，舊網址自動轉到新網址
+
+BRAND_LINKS = {"SENZFOR 企業成長平台": "https://senzfor.com/"}
+def brand_link(t):
+    for k, u in BRAND_LINKS.items():
+        t = t.replace(k, f'<a href="{u}" target="_blank" rel="noopener">{k}</a>')
+    return t
+
 REDIRECTS = {
     "/2026/12/17/everyone-busy-no-one-sees-the-whole-picture/": "/2026/12/16/everyone-busy-no-one-sees-the-whole-picture/",
     "/2026/11/19/ai-daily-operations-dr-hao-november-2026/": "/2026/11/18/ai-daily-operations-dr-hao-november-2026/",
@@ -123,7 +130,7 @@ def md(text):
     h = YT_LIST.sub(yt_grid, h)
     h = YT.sub(yt_embed, h)
     h = re.sub(r'href="(https?://(?!1123junlin\.com)[^"]+)"', r'href="\1" target="_blank" rel="noopener"', h)
-    h = re.sub(r'<p>(<img [^>]*?title="([^"]+)"[^>]*>)</p>', lambda m: f'<figure class="cap">{re.sub(r' title="[^"]*"', '', m.group(1))}<figcaption>{m.group(2)}</figcaption></figure>', h)
+    h = re.sub(r'<p>(<img [^>]*?title="([^"]+)"[^>]*>)</p>', lambda m: f'<figure class="cap">{re.sub(r' title="[^"]*"', '', m.group(1))}<figcaption>{brand_link(m.group(2))}</figcaption></figure>', h)
     h = h.replace("<img ", '<img loading="lazy" decoding="async" ')
     return h
 
@@ -684,7 +691,7 @@ def post(p):
     toc = "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h in heads if not h.startswith(SKIP_TOC))
     updated = p.get("updated")
     upd = f'<span class="upd">更新於 <time datetime="{updated}">{zh_date(updated)}</time></span>' if updated else ""
-    hero = (f'<figure class="post-hero"><img src="{p["hero_image"]}" alt="{esc(p.get("hero_caption",""))}" width="1200" height="630" decoding="async"><figcaption>{esc(p.get("hero_caption",""))}</figcaption></figure>' if p.get("hero_image") else "")
+    hero = (f'<figure class="post-hero"><img src="{p["hero_image"]}" alt="{esc(p.get("hero_caption",""))}" width="1200" height="630" decoding="async"><figcaption>{brand_link(esc(p.get("hero_caption","")))}</figcaption></figure>' if p.get("hero_image") else "")
     summary = f'<section class="tldr" aria-label="重點摘要"><p class="tldr-h">重點摘要</p><p>{esc(p.get("description",""))}</p></section>' if p.get("description") else ""
     tocbox = f'<nav class="toc" aria-label="本文目錄"><details open><summary>本文目錄</summary><ol{' class="toc-num"' if any(re.match(r'\d+\. ', h) for _, h in heads) else ''}>{toc}</ol></details></nav>' if len(heads) >= 3 else ""
     body = f"""<div class="wrap"><header class="page-head">
