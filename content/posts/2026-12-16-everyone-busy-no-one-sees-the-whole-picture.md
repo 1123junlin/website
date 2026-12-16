@@ -1,11 +1,11 @@
 ---
 title: 每個人都很忙，卻沒有人看見全局：管理與人資的 7 個觀念，從看懂情境開始
 slug: everyone-busy-no-one-sees-the-whole-picture
-date: 2026-12-17T00:30:00+08:00
+date: 2026-12-16T23:30:00+08:00
 category: 知識觀點
 tags: 管理觀念, 人資, 顧問式銷售, 會議效能, 跨部門協作, 人才招募, 績效管理, SENZFOR
 audience: 企業主、部門主管、人資與行政夥伴，以及正在思考如何把工具或服務推薦給企業的人
-url: https://1123junlin.com/2026/12/17/everyone-busy-no-one-sees-the-whole-picture/
+url: https://1123junlin.com/2026/12/16/everyone-busy-no-one-sees-the-whole-picture/
 featured_image: /images/2026/12/1217-senzfor-cover.jpg
 hero_image: /images/2026/12/1217-senzfor-day.jpg
 hero_caption: 「這家企業的一天」：每個人都很忙，卻沒有一個人能看見全局

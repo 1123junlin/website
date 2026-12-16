@@ -32,6 +32,7 @@ PAGE_ORDER = ["about", "services", "portfolio", "interview", "faq"]
 PORTRAIT = "/images/2026/07/20260711-ljl.png"
 # 文章改網址時，舊網址自動轉到新網址
 REDIRECTS = {
+    "/2026/12/17/everyone-busy-no-one-sees-the-whole-picture/": "/2026/12/16/everyone-busy-no-one-sees-the-whole-picture/",
     "/2026/11/19/ai-daily-operations-dr-hao-november-2026/": "/2026/11/18/ai-daily-operations-dr-hao-november-2026/",
     "/activities/": "/",
     "/2026/12/06/christmas-floral-handmade-no-right-or-wrong/": "/2026/12/05/christmas-floral-handmade-no-right-or-wrong/",
