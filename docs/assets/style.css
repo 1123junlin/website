@@ -728,3 +728,4 @@ html,body{overflow-x:clip}
 @media (max-width:860px){.hero-visual{order:0}}
 @media (max-width:560px){.help-grid{grid-template-columns:1fr;gap:12px}.help-grid a{padding:20px 18px}}
 @media (max-width:860px){.hero-visual .frame{width:min(240px,70%)}}
+.band-solo{grid-template-columns:1fr}

@@ -408,8 +408,7 @@ def home():
   <div class="cards">{"".join(post_card(p) for p in posts[:6])}</div>
 </div></section>
 
-<section class="band"><div class="wrap band-grid">
-  <div class="frame band-ph"><img src="/images/2026/07/20260703_allplay.jpg" alt="賴俊燐於 AllPlayer Studio 錄製 SalesWhat 訪談節目" loading="eager" decoding="async"></div>
+<section class="band"><div class="wrap band-grid band-solo">
   <div>
     <p class="eb light"><i></i>Interview</p>
     <h2>訪談節目</h2>
