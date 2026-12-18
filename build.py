@@ -364,20 +364,27 @@ def home():
 </section>
 {event_section()}<section class="hero"><div class="wrap">
   <div>
-    <p class="hero-name">賴俊燐　JunLin</p>
-    <h1>把 AI 落地，<br>變成真正能用的工具</h1>
-    <p class="lead">現職白袍人生學院特助兼 AI 應用師，曾任財團法人工業技術研究院課程規劃管理師。專注於 AI 應用規劃、課程執行、網站維護與行政流程優化。</p>
+    <p class="hero-name">AI 應用師　賴俊燐 JunLin</p>
+    <h1>幫你把 AI<br>用進每天的工作</h1>
+    <p class="lead">想用 AI，卻不知道它能幫你解決什麼？我從你的工作流程出發，陪你學會用 AI、做出真正能用的工具、讓網站被搜尋與 AI 找到，到整個團隊順利導入。</p>
     <ul class="creds">
       <li>白袍人生學院　特助兼 AI 應用師</li>
       <li>前 工研院　課程規劃管理師</li>
       <li>AllPlayer Studio　品牌主持</li>
     </ul>
-    <div class="btns"><a class="btn btn-main" href="#contact">聯絡合作</a><a class="btn btn-ghost" href="/about/">認識 JunLin</a></div>
+    <div class="btns"><a class="btn btn-main" href="/services/#ai-tool-consult">預約 AI 工具諮詢</a><a class="btn btn-ghost" href="#help">看我能幫你什麼</a></div>
+    <p class="hero-note">1 對 1 諮詢 60 分鐘 NT$500，先找出最適合你的 AI 工具</p>
   </div>
   <div class="hero-visual">
     <p class="tate" aria-hidden="true">交流合作，說不定會有些火花</p>
     <div class="frame"><figure><img src="{PORTRAIT}" alt="賴俊燐（JunLin）個人照" fetchpriority="high"></figure><span class="ph-label">AI 應用師<b>賴俊燐</b></span></div>
   </div>
+</div></section>
+
+<section class="sec help" id="help" aria-labelledby="help-h"><div class="wrap">
+  <div class="sec-head"><div><p class="eb"><i></i>How I Help</p><h2 id="help-h">這些問題，我可以幫你解決</h2><p>點你最有感的那一個，看看我會怎麼幫你。</p></div><a class="more" href="/services/">全部服務</a></div>
+  <ul class="help-grid">{"".join(f'<li><a href="/services/#{aid}"><span class="ico">{ICONS[icon]}</span><b>{esc(prob)}</b><span class="help-sol">{esc(sol)}</span><span class="help-go">{t} {en} →</span></a></li>' for t, en, aid, prob, _, _, sol, icon, _, _ in SERVICES)}</ul>
+  <p class="help-note">還不確定需要哪一種？<a href="/services/#ai-tool-consult">先從 1 小時 AI 工具諮詢開始（NT$500）</a></p>
 </div></section>
 
 <section class="sec about-blk"><div class="wrap ab-grid">
@@ -395,11 +402,6 @@ def home():
   <div><b data-n="{len(EPISODES)}">{len(EPISODES)}</b><span><i class="lg">集 SalesWhat 訪談</i><i class="sm">集訪談</i></span></div>
   <div><b data-n="{len(SERVICES)}">{len(SERVICES)}</b><span><i class="lg">大服務：分享、建構、優化、轉型</i><i class="sm">大服務</i></span></div>
 </div></div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="sec-head"><div><p class="eb"><i></i>Services</p><h2>四大服務</h2><p>從分享觀念到實際落地，陪個人與企業走完 AI 導入的每一步。</p></div><a class="more" href="/services/">服務項目</a></div>
-  <div class="pillars">{"".join(f'<div class="pillar"><span class="ico">{ICONS[i]}</span><h3>{t}</h3><p class="en">{e}</p><p>{d}</p></div>' for t,e,d,i in pillars)}</div>
-</div></section>
 
 <section class="sec tint"><div class="wrap">
   <div class="sec-head"><div><p class="eb"><i></i>Journal</p><h2>最新文章</h2><p>課程心得、活動記錄與 AI 應用的觀察。</p></div><a class="more" href="/blog/">全部文章</a></div>
