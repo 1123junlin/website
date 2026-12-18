@@ -217,7 +217,7 @@ def layout(title, desc, body, path, ld=None, image=None, og_type="website"):
 </main>
 {foot}
 <script>(function(){{var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm||!("IntersectionObserver"in window))return;
-var sel=".sec-head,.pillar,.card,.ab-grid>*,.band-grid>*,.stats,.route,.timeline li,.foot-cta .wrap,.hero .wrap>*,.evt-card,.svc,.ep,.prose>figure,.post-hero";
+var sel=".sec-head,.pillar,.card,.ab-grid>*,.band-grid>*,.stats,.route,.timeline li,.foot-cta .wrap,.hero .wrap>*,.evt-card,.svc,.svc2,.svc-jump,.ep,.prose>figure,.post-hero";
 var els=document.querySelectorAll(sel);els.forEach(function(e,i){{e.classList.add("rv");e.style.transitionDelay=(i%3)*80+"ms"}});
 var io=new IntersectionObserver(function(es){{es.forEach(function(en){{if(!en.isIntersecting)return;var e=en.target;e.classList.add("in");io.unobserve(e);
 e.querySelectorAll&&e.querySelectorAll("[data-n]").forEach(function(b){{var n=+b.dataset.n,t0=null;function step(ts){{t0=t0||ts;var k=Math.min((ts-t0)/1200,1);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)}}requestAnimationFrame(step)}})}})}},{{rootMargin:"0px 0px -8% 0px"}});
@@ -442,38 +442,52 @@ def home():
 
 # ---------- 一般頁面 ----------
 SERVICES = [
-    ("分享", "Share", "分享知識，啟發更多可能", "透過演講、授課、訪談，分享創業觀點與 AI 應用。", "/images/2026/07/service-01.png",
+    ("分享", "Share", "share", "團隊想用 AI，卻不知道從哪裡學起",
+     "透過演講、課程與企業內訓，用真實工作案例講清楚 AI 能做什麼、怎麼開始。",
+     "/images/2026/07/service-01.png", ["演講", "企業內訓", "課程規劃", "節目訪談"],
      [("明志科大「強化服務業人才韌性計畫」AI 課程", None),
-      ("AllPlayer Studio 品牌主持，SalesWhat 訪談節目", "/interview/"),
-      ("TEDxRenaiRoad 2026 工作人員", "/2026/09/12/tedx-renairoad-2026-volunteer-reflection/")]),
-    ("建構", "Build", "落地真正能解決問題的 AI", "依需求開發 AI、自動化流程，提升團隊效率。", "/images/2026/07/service-02-3.png",
+      ("AllPlayer Studio 品牌主持，SalesWhat 訪談節目", "/interview/")]),
+    ("建構", "Build", "build", "重複又耗時的工作，佔掉大半天",
+     "依你的工作流程客製 AI 工具與自動化，把重複步驟交給系統，人專心做判斷。",
+     "/images/2026/07/service-02-3.png", ["AI 小工具", "自動化流程", "系統串接"],
      [("短影音人設測驗工具", "/portfolio/"),
       ("Claude 串 GitHub 投票系統", "/portfolio/"),
       ("AI 自動影音剪輯", "/portfolio/")]),
-    ("優化", "Optimize", "讓網站作為成長引擎", "從網站架構、內容規劃，優化搜尋能見度與使用者體驗。", "/images/2026/07/service-03.png",
-     [("ITI4 企業內部講師孵化器網站建置", "https://iti4.1123junlin.com"),
-      ("SEO 與 AIEO：讓搜尋引擎與 AI 讀懂網站", "/faq/"),
-      ("AI 時代的數位護城河課程心得", "/2026/08/30/ai-digital-moat-workshop/")]),
-    ("轉型", "Transform", "用科技打造數位轉型", "協助企業導入 AI，建立數位工作模式。", "/images/2026/07/service-04-1-1.png",
-     [("白袍人生學院：AI 加速行政效率與課程執行", "/about/"),
-      ("從科技業看 Dyson CameraJet：AI 從提醒走向執行", "/2026/09/02/dyson-camerajet-ai-toothbrush/"),
-      ("Google 我的商家課程心得", "/2026/07/25/google-business-profile-course-review/")]),
+    ("優化", "Optimize", "optimize", "有網站，卻沒人找得到",
+     "從網站架構、內容規劃到 SEO／AIEO，讓 Google 和 AI 都讀得懂你的網站。",
+     "/images/2026/07/service-03.png", ["網站建置", "內容規劃", "SEO／AIEO"],
+     [("ITI4 企業內部講師孵化器網站建置", "https://iti4.1123junlin.com")]),
+    ("轉型", "Transform", "transform", "想導入 AI，卻落不到團隊日常",
+     "從盤點流程開始，陪團隊導入 AI 工具，建立能持續運作的數位工作模式。",
+     "/images/2026/07/service-04-1-1.png", ["流程盤點", "工具導入", "團隊陪跑"],
+     [("白袍人生學院：AI 加速行政效率與課程執行", "/about/")]),
 ]
 
 def services_page():
-    rows = []
-    for t, en, tag, d, icon, refs in SERVICES:
+    cards, jumps = [], []
+    for t, en, aid, prob, sol, icon, forms, refs in SERVICES:
         links = "".join(
             (f'<li><a href="{u}"{" target=_blank rel=noopener" if u.startswith("http") else ""}>{esc(n)}</a></li>' if u else f'<li>{esc(n)}</li>') for n, u in refs)
-        rows.append(f"""<section class="svc">
-  <div class="svc-mark"><span class="ico">{ICONS[icon]}</span><p class="svc-name">{t}<span>{en}</span></p></div>
-  <div class="svc-body"><h2>{tag}</h2><p>{d}</p></div>
-  <div class="svc-refs"><p class="svc-refs-h">做過的事</p><ul>{links}</ul></div>
+        chips = "".join(f"<li>{esc(f)}</li>" for f in forms)
+        jumps.append(f'<li><a href="#{aid}"><b>{esc(prob)}</b><span>{t} {en} →</span></a></li>')
+        cards.append(f"""<section class="svc2" id="{aid}" aria-labelledby="{aid}-h">
+  <div class="svc2-top"><span class="ico">{ICONS[icon]}</span><p class="svc-name">{t}<span>{en}</span></p></div>
+  <p class="svc2-label">你遇到的問題</p>
+  <h2 id="{aid}-h">{esc(prob)}</h2>
+  <p class="svc2-label">我能幫你</p>
+  <p class="svc2-sol">{esc(sol)}</p>
+  <ul class="svc2-forms" aria-label="合作形式">{chips}</ul>
+  <div class="svc2-refs"><p class="svc-refs-h">實際案例</p><ul>{links}</ul></div>
 </section>""")
     body = f"""<div class="wrap">
 <header class="page-head"><h1>服務項目</h1>
-<p class="page-lead">從分享觀念、動手建構、優化網站到協助轉型，四種合作方式可以單獨進行，也可以一路陪到落地。</p></header>
-<div class="svc-list">{"".join(rows)}</div>
+<p class="page-lead">我幫個人與團隊把 AI 接進真實工作：學會用、做出工具、讓網站被找到，到整個團隊導入。</p></header>
+<section class="svc-jump" aria-labelledby="jump-h">
+  <h2 id="jump-h">你現在遇到哪一種狀況？</h2>
+  <ul>{"".join(jumps)}</ul>
+  <p class="svc-jump-note">還不確定需要哪一種？<a href="#ai-tool-consult">先從 1 小時 AI 工具諮詢開始（NT$500）</a></p>
+</section>
+<div class="svc2-grid">{"".join(cards)}</div>
 <section class="consult" id="ai-tool-consult" aria-labelledby="consult-h">
   <div class="consult-head">
     <p class="consult-eb">1 對 1 諮詢</p>
@@ -524,7 +538,7 @@ def services_page():
     ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": NAME, "url": SITE + "/services/",
            "email": EMAIL, "areaServed": "TW", "founder": {"@id": SITE + "/#person"},
            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "服務項目", "itemListElement": [
-               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{t}：{d}"}} for t, _, _, d, _, _ in SERVICES] + [
+               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{t}：{sol}"}} for t, _, _, _, sol, _, _, _ in SERVICES] + [
                {"@type": "Offer", "price": "500", "priceCurrency": "TWD", "url": SITE + "/services/#ai-tool-consult",
                 "itemOffered": {"@type": "Service", "name": "AI 工具諮詢：60 分鐘檢視工作流，推薦適合的 AI 工具"}}]}}]
     write("/services/", layout("服務", "分享、建構、優化、轉型：AI 應用講座、客製化 AI 與自動化流程、網站 SEO／AIEO 優化、企業 AI 導入。", body, "/services/", ld))
