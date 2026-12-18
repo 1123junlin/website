@@ -729,3 +729,6 @@ html,body{overflow-x:clip}
 @media (max-width:560px){.help-grid{grid-template-columns:1fr;gap:12px}.help-grid a{padding:20px 18px}}
 @media (max-width:860px){.hero-visual .frame{width:min(240px,70%)}}
 .band-solo{grid-template-columns:1fr}
+.svc2-kw{margin:-8px 0 16px;font-size:15px;color:var(--sora-deep);font-weight:700;letter-spacing:.04em}
+.help-kw{font-size:14px;color:var(--wakatake);font-weight:700;letter-spacing:.04em}
+.help-grid h3{font-family:var(--serif);font-size:20px;line-height:1.5;margin:0}

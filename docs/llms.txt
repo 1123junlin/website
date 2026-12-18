@@ -1,6 +1,13 @@
 # JunLin｜AI
 
-> 賴俊燐（JunLin）的個人網站。分享 AI 應用，協助個人與企業善用科技提升效率、打造品牌，推動數位轉型。
+> AI 應用師賴俊燐（JunLin），協助個人與企業把 AI 用進每天的工作：AI 教育訓練與企業內訓、客製 AI 工具與自動化流程、網站 SEO／AIEO 優化、企業 AI 導入，以及 1 對 1 AI 工具諮詢。
+
+## 服務
+- [分享：AI 教育訓練・企業內訓・演講](https://1123junlin.com/services/#share)：你的團隊想用 AI，卻不知道從哪裡學起？透過演講、課程與企業內訓，用真實工作案例講清楚 AI 能做什麼、怎麼開始。
+- [建構：AI 自動化流程・客製 AI 工具](https://1123junlin.com/services/#build)：每天有多少時間，花在重複又耗時的工作上？依你的工作流程客製 AI 工具與自動化，把重複步驟交給系統，人專心做判斷。
+- [優化：網站建置・SEO／AIEO 優化](https://1123junlin.com/services/#optimize)：你的網站，客戶搜尋得到嗎？從網站架構、內容規劃到 SEO／AIEO，讓 Google 和 AI 都讀得懂你的網站。
+- [轉型：企業 AI 導入・數位轉型](https://1123junlin.com/services/#transform)：買了 AI 工具，團隊真的有在用嗎？從盤點流程開始，陪團隊導入 AI 工具，建立能持續運作的數位工作模式。
+- [AI 工具諮詢](https://1123junlin.com/services/#ai-tool-consult)：1 對 1 諮詢 60 分鐘 NT$500，檢視你的工作流程，推薦適合的 AI 工具。
 
 ## 頁面
 - [關於我](https://1123junlin.com/about/)

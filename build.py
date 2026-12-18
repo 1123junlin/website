@@ -16,7 +16,7 @@ SITE = "https://1123junlin.com"
 NAME = "JunLin｜AI"
 PERSON = "賴俊燐"
 EMAIL = "oth.1123junlin@gmail.com"
-DESC = "分享 AI 應用，協助個人與企業善用科技提升效率、打造品牌，推動數位轉型"
+DESC = "AI 應用師賴俊燐（JunLin），協助個人與企業把 AI 用進每天的工作：AI 教育訓練與企業內訓、客製 AI 工具與自動化流程、網站 SEO／AIEO 優化、企業 AI 導入，以及 1 對 1 AI 工具諮詢"
 SOCIAL = [
     ("Instagram", "https://www.instagram.com/lailai.rex/"),
     ("Facebook", "https://www.facebook.com/lai.ting.hao.857999/"),
@@ -304,6 +304,9 @@ EVENT = {
     "org": "閱讀星世界",
 }
 
+import datetime as _dt
+EVENT_LIVE = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=8))) <= _dt.datetime.fromisoformat(EVENT["hide_after"])
+
 def event_section():
     e = EVENT
     return f"""<section class="evt" id="event" data-end="{e['hide_after']}" aria-label="近期講座"><div class="wrap">
@@ -362,7 +365,7 @@ def home():
   <ul class="kv2-cards"><li class="kc kc1"><span class="kc-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="24" rx="2"/><path d="M24 33v6M17 39h14"/><path d="M13 17h14M13 22h20M13 27h9"/></svg></span><span class="kc-t">課程規劃</span><span class="kc-s">教案與講座</span></li><li class="kc kc2"><span class="kc-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="13" height="10" rx="5"/><rect x="30" y="8" width="13" height="10" rx="1.5"/><path d="M24 26 31 33 24 40 17 33z"/><path d="M18 13h12M36.5 18v6l-6 5M11.5 18v6l6 5"/></svg></span><span class="kc-t">AI 工作流</span><span class="kc-s">把流程交給 AI</span></li><li class="kc kc3"><span class="kc-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="38" height="30" rx="3"/><path d="M5 15h38"/><circle cx="10" cy="11.5" r=".8"/><circle cx="14" cy="11.5" r=".8"/><path d="M12 23h14M12 28h20M12 33h10"/></svg></span><span class="kc-t">網站與 AIEO</span><span class="kc-s">讓 AI 讀懂你</span></li><li class="kc kc4"><span class="kc-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="4"/><path d="M21 19v10l8-5z"/><path d="M20 39h8"/></svg></span><span class="kc-t">短影音</span><span class="kc-s">企劃與剪輯</span></li></ul>
 </div>
 </section>
-{event_section()}<section class="hero"><div class="wrap">
+{event_section() if EVENT_LIVE else ""}<section class="hero"><div class="wrap">
   <div>
     <p class="hero-name">AI 應用師　賴俊燐 JunLin</p>
     <h1>幫你把 AI<br>用進每天的工作</h1>
@@ -383,7 +386,7 @@ def home():
 
 <section class="sec help" id="help" aria-labelledby="help-h"><div class="wrap">
   <div class="sec-head"><div><p class="eb"><i></i>How I Help</p><h2 id="help-h">這些問題，我可以幫你解決</h2><p>點你最有感的那一個，看看我會怎麼幫你。</p></div><a class="more" href="/services/">全部服務</a></div>
-  <ul class="help-grid">{"".join(f'<li><a href="/services/#{aid}"><span class="ico">{ICONS[icon]}</span><b>{esc(prob)}</b><span class="help-sol">{esc(sol)}</span><span class="help-go">{t} {en} →</span></a></li>' for t, en, aid, prob, _, _, sol, icon, _, _ in SERVICES)}</ul>
+  <ul class="help-grid">{"".join(f'<li><a href="/services/#{aid}"><span class="ico">{ICONS[icon]}</span><span class="help-kw">{esc(kw)}</span><h3>{esc(prob)}</h3><span class="help-sol">{esc(sol)}</span><span class="help-go">{t} {en} →</span></a></li>' for t, en, aid, kw, prob, _, _, sol, icon, _, _ in SERVICES)}</ul>
   <p class="help-note">還不確定需要哪一種？<a href="/services/#ai-tool-consult">先從 1 小時 AI 工具諮詢開始（NT$500）</a></p>
 </div></section>
 
@@ -431,26 +434,26 @@ def home():
 """
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/",
            "description": DESC, "inLanguage": "zh-TW", "author": {"@id": SITE + "/#person"}}, PERSON_LD,
-          {"@context": "https://schema.org", "@type": "Event", "name": EVENT["name"], "url": EVENT["url"],
+          *([{"@context": "https://schema.org", "@type": "Event", "name": EVENT["name"], "url": EVENT["url"],
            "image": EVENT["image"], "startDate": EVENT["start"], "endDate": EVENT["end"],
            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled",
            "location": {"@type": "VirtualLocation", "url": EVENT["url"]},
            "organizer": {"@type": "Organization", "name": EVENT["org"]},
-           "performer": {"@id": SITE + "/#person"}, "inLanguage": "zh-TW"},
+           "performer": {"@id": SITE + "/#person"}, "inLanguage": "zh-TW"}] if EVENT_LIVE else []),
           {"@context": "https://schema.org", "@type": "ItemList", "name": "最新文章", "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "url": SITE + q["path"], "name": q["title"]} for i, q in enumerate(posts[:6])]}]
     write("/", layout(NAME, DESC, body, "/", ld))
 
 # ---------- 一般頁面 ----------
 SERVICES = [
-    ("分享", "Share", "share", "你的團隊想用 AI，卻不知道從哪裡學起？",
+    ("分享", "Share", "share", "AI 教育訓練・企業內訓・演講", "你的團隊想用 AI，卻不知道從哪裡學起？",
      "每個人各自摸索、學到的東西零散，AI 最後只停在聊天，沒有真的進到工作裡。",
      "如果大家用同一套方法，從自己的工作開始用 AI，每週能多出多少時間？",
      "透過演講、課程與企業內訓，用真實工作案例講清楚 AI 能做什麼、怎麼開始。",
      "/images/2026/07/service-01.png", ["演講", "企業內訓", "課程規劃", "節目訪談"],
      [("明志科大「強化服務業人才韌性計畫」AI 課程", None),
       ("AllPlayer Studio 品牌主持，SalesWhat 訪談節目", "/interview/")]),
-    ("建構", "Build", "build", "每天有多少時間，花在重複又耗時的工作上？",
+    ("建構", "Build", "build", "AI 自動化流程・客製 AI 工具", "每天有多少時間，花在重複又耗時的工作上？",
      "複製貼上、整理資料、回覆同樣的問題，時間一點一點被吃掉，真正重要的事只能往後排。",
      "如果這些步驟能交給系統自動完成，你會把時間拿去做什麼？",
      "依你的工作流程客製 AI 工具與自動化，把重複步驟交給系統，人專心做判斷。",
@@ -458,13 +461,13 @@ SERVICES = [
      [("短影音人設測驗工具", "/portfolio/"),
       ("Claude 串 GitHub 投票系統", "/portfolio/"),
       ("AI 自動影音剪輯", "/portfolio/")]),
-    ("優化", "Optimize", "optimize", "你的網站，客戶搜尋得到嗎？",
+    ("優化", "Optimize", "optimize", "網站建置・SEO／AIEO 優化", "你的網站，客戶搜尋得到嗎？",
      "網站做好了卻沒人看到，Google 搜不到，問 ChatGPT 也找不到你，等於少了一個 24 小時的業務。",
      "如果客戶在搜尋、問 AI 的時候，第一個看到的就是你呢？",
      "從網站架構、內容規劃到 SEO／AIEO，讓 Google 和 AI 都讀得懂你的網站。",
      "/images/2026/07/service-03.png", ["網站建置", "內容規劃", "SEO／AIEO"],
      [("ITI4 企業內部講師孵化器網站建置", "https://iti4.1123junlin.com")]),
-    ("轉型", "Transform", "transform", "買了 AI 工具，團隊真的有在用嗎？",
+    ("轉型", "Transform", "transform", "企業 AI 導入・數位轉型", "買了 AI 工具，團隊真的有在用嗎？",
      "工具導入了，流程卻沒變，大家還是用老方法做事，錢花了，效率沒有跟著上來。",
      "如果 AI 能變成團隊每天的工作習慣，而不是偶爾想到才用的工具呢？",
      "從盤點流程開始，陪團隊導入 AI 工具，建立能持續運作的數位工作模式。",
@@ -474,13 +477,14 @@ SERVICES = [
 
 def services_page():
     cards, jumps = [], []
-    for t, en, aid, prob, impl, pay, sol, icon, forms, refs in SERVICES:
+    for t, en, aid, kw, prob, impl, pay, sol, icon, forms, refs in SERVICES:
         links = "".join(
             (f'<li><a href="{u}"{" target=_blank rel=noopener" if u.startswith("http") else ""}>{esc(n)}</a></li>' if u else f'<li>{esc(n)}</li>') for n, u in refs)
         chips = "".join(f"<li>{esc(f)}</li>" for f in forms)
-        jumps.append(f'<li><a href="#{aid}"><b>{esc(prob)}</b><span>{t} {en} →</span></a></li>')
+        jumps.append(f'<li><a href="#{aid}"><b>{esc(prob)}</b><span>{t}｜{esc(kw)} →</span></a></li>')
         cards.append(f"""<section class="svc2" id="{aid}" aria-labelledby="{aid}-h">
-  <div class="svc2-top"><span class="ico">{ICONS[icon]}</span><p class="svc-name">{t}<span>{en}</span></p></div>
+  <div class="svc2-top"><span class="ico">{ICONS[icon]}</span><div><p class="svc-name">{t}<span>{en}</span></p></div></div>
+  <p class="svc2-kw">{esc(kw)}</p>
   <h2 id="{aid}-h">{esc(prob)}</h2>
   <p class="svc2-impl">{esc(impl)}</p>
   <p class="svc2-pay">{esc(pay)}</p>
@@ -545,13 +549,23 @@ def services_page():
   <div class="btns"><a class="btn btn-main" href="mailto:{EMAIL}">寄信討論合作</a><a class="btn btn-ghost" href="/faq/">先看常見問題</a></div>
 </section>
 </div>"""
-    ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": NAME, "url": SITE + "/services/",
-           "email": EMAIL, "areaServed": "TW", "founder": {"@id": SITE + "/#person"},
+    ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE + "/services/#service", "name": NAME, "url": SITE + "/services/",
+           "description": DESC, "email": EMAIL, "areaServed": {"@type": "Country", "name": "台灣"}, "founder": {"@id": SITE + "/#person"},
+           "knowsAbout": ["AI 應用", "AI 教育訓練", "AI 自動化流程", "SEO", "AIEO", "企業 AI 導入"],
            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "服務項目", "itemListElement": [
-               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{t}：{sol}"}} for t, _, _, _, _, _, sol, _, _, _ in SERVICES] + [
+               {"@type": "Offer", "url": f"{SITE}/services/#{aid}", "itemOffered": {"@type": "Service", "name": f"{t}：{kw}", "serviceType": kw,
+                "description": f"{prob}{sol}", "provider": {"@id": SITE + "/#person"}, "areaServed": "TW"}}
+               for t, _, aid, kw, prob, _, _, sol, _, _, _ in SERVICES] + [
                {"@type": "Offer", "price": "500", "priceCurrency": "TWD", "url": SITE + "/services/#ai-tool-consult",
-                "itemOffered": {"@type": "Service", "name": "AI 工具諮詢：60 分鐘檢視工作流，推薦適合的 AI 工具"}}]}}]
-    write("/services/", layout("服務", "分享、建構、優化、轉型：AI 應用講座、客製化 AI 與自動化流程、網站 SEO／AIEO 優化、企業 AI 導入。", body, "/services/", ld))
+                "itemOffered": {"@type": "Service", "name": "AI 工具諮詢", "serviceType": "AI 工具諮詢",
+                 "description": "1 對 1 諮詢 60 分鐘：檢視你的工作流程，找出能交給 AI 的環節，推薦適合的 AI 工具與上手方向。",
+                 "provider": {"@id": SITE + "/#person"}}}]}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+               {"@type": "Question", "name": prob, "acceptedAnswer": {"@type": "Answer",
+                "text": f"{impl}{sol}合作形式：{'、'.join(forms)}。"}} for t, _, aid, kw, prob, impl, _, sol, _, forms, _ in SERVICES] + [
+               {"@type": "Question", "name": "不確定需要哪一種服務，可以先從哪裡開始？", "acceptedAnswer": {"@type": "Answer",
+                "text": "可以先預約 1 對 1 AI 工具諮詢，60 分鐘 NT$500：檢視你的工作流程，找出能交給 AI 的環節，再推薦適合的 AI 工具。"}}]}]
+    write("/services/", layout("服務", "AI 教育訓練與企業內訓、客製 AI 工具與自動化流程、網站 SEO／AIEO 優化、企業 AI 導入，以及 1 對 1 AI 工具諮詢（60 分鐘 NT$500）。", body, "/services/", ld))
 
 GALLERY = re.compile(r'(?:<p><img [^>]+></p>\s*){2,}')
 
@@ -897,7 +911,9 @@ def extras():
     sm = "".join(f"<url><loc>{SITE}{u}</loc></url>" for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-    llms = [f"# {NAME}", "", f"> {PERSON}（JunLin）的個人網站。{DESC}。", "",
+    llms = [f"# {NAME}", "", f"> {DESC}。", "",
+            "## 服務"] + [f"- [{t}：{kw}]({SITE}/services/#{aid})：{prob}{sol}" for t, _, aid, kw, prob, _, _, sol, _, _, _ in SERVICES] + \
+           [f"- [AI 工具諮詢]({SITE}/services/#ai-tool-consult)：1 對 1 諮詢 60 分鐘 NT$500，檢視你的工作流程，推薦適合的 AI 工具。", "",
             "## 頁面"] + [f"- [{pages[s]['title']}]({SITE}{pages[s]['path']})" for s in PAGE_ORDER] + \
            ["", "## 文章"] + [f"- [{p['title']}]({SITE}{p['path']})：{p.get('description','')}" for p in posts]
     (OUT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
