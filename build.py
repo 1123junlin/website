@@ -442,22 +442,30 @@ def home():
 
 # ---------- 一般頁面 ----------
 SERVICES = [
-    ("分享", "Share", "share", "團隊想用 AI，卻不知道從哪裡學起",
+    ("分享", "Share", "share", "你的團隊想用 AI，卻不知道從哪裡學起？",
+     "每個人各自摸索、學到的東西零散，AI 最後只停在聊天，沒有真的進到工作裡。",
+     "如果大家用同一套方法，從自己的工作開始用 AI，每週能多出多少時間？",
      "透過演講、課程與企業內訓，用真實工作案例講清楚 AI 能做什麼、怎麼開始。",
      "/images/2026/07/service-01.png", ["演講", "企業內訓", "課程規劃", "節目訪談"],
      [("明志科大「強化服務業人才韌性計畫」AI 課程", None),
       ("AllPlayer Studio 品牌主持，SalesWhat 訪談節目", "/interview/")]),
-    ("建構", "Build", "build", "重複又耗時的工作，佔掉大半天",
+    ("建構", "Build", "build", "每天有多少時間，花在重複又耗時的工作上？",
+     "複製貼上、整理資料、回覆同樣的問題，時間一點一點被吃掉，真正重要的事只能往後排。",
+     "如果這些步驟能交給系統自動完成，你會把時間拿去做什麼？",
      "依你的工作流程客製 AI 工具與自動化，把重複步驟交給系統，人專心做判斷。",
      "/images/2026/07/service-02-3.png", ["AI 小工具", "自動化流程", "系統串接"],
      [("短影音人設測驗工具", "/portfolio/"),
       ("Claude 串 GitHub 投票系統", "/portfolio/"),
       ("AI 自動影音剪輯", "/portfolio/")]),
-    ("優化", "Optimize", "optimize", "有網站，卻沒人找得到",
+    ("優化", "Optimize", "optimize", "你的網站，客戶搜尋得到嗎？",
+     "網站做好了卻沒人看到，Google 搜不到，問 ChatGPT 也找不到你，等於少了一個 24 小時的業務。",
+     "如果客戶在搜尋、問 AI 的時候，第一個看到的就是你呢？",
      "從網站架構、內容規劃到 SEO／AIEO，讓 Google 和 AI 都讀得懂你的網站。",
      "/images/2026/07/service-03.png", ["網站建置", "內容規劃", "SEO／AIEO"],
      [("ITI4 企業內部講師孵化器網站建置", "https://iti4.1123junlin.com")]),
-    ("轉型", "Transform", "transform", "想導入 AI，卻落不到團隊日常",
+    ("轉型", "Transform", "transform", "買了 AI 工具，團隊真的有在用嗎？",
+     "工具導入了，流程卻沒變，大家還是用老方法做事，錢花了，效率沒有跟著上來。",
+     "如果 AI 能變成團隊每天的工作習慣，而不是偶爾想到才用的工具呢？",
      "從盤點流程開始，陪團隊導入 AI 工具，建立能持續運作的數位工作模式。",
      "/images/2026/07/service-04-1-1.png", ["流程盤點", "工具導入", "團隊陪跑"],
      [("白袍人生學院：AI 加速行政效率與課程執行", "/about/")]),
@@ -465,15 +473,16 @@ SERVICES = [
 
 def services_page():
     cards, jumps = [], []
-    for t, en, aid, prob, sol, icon, forms, refs in SERVICES:
+    for t, en, aid, prob, impl, pay, sol, icon, forms, refs in SERVICES:
         links = "".join(
             (f'<li><a href="{u}"{" target=_blank rel=noopener" if u.startswith("http") else ""}>{esc(n)}</a></li>' if u else f'<li>{esc(n)}</li>') for n, u in refs)
         chips = "".join(f"<li>{esc(f)}</li>" for f in forms)
         jumps.append(f'<li><a href="#{aid}"><b>{esc(prob)}</b><span>{t} {en} →</span></a></li>')
         cards.append(f"""<section class="svc2" id="{aid}" aria-labelledby="{aid}-h">
   <div class="svc2-top"><span class="ico">{ICONS[icon]}</span><p class="svc-name">{t}<span>{en}</span></p></div>
-  <p class="svc2-label">你遇到的問題</p>
   <h2 id="{aid}-h">{esc(prob)}</h2>
+  <p class="svc2-impl">{esc(impl)}</p>
+  <p class="svc2-pay">{esc(pay)}</p>
   <p class="svc2-label">我能幫你</p>
   <p class="svc2-sol">{esc(sol)}</p>
   <ul class="svc2-forms" aria-label="合作形式">{chips}</ul>
@@ -481,9 +490,9 @@ def services_page():
 </section>""")
     body = f"""<div class="wrap">
 <header class="page-head"><h1>服務項目</h1>
-<p class="page-lead">我幫個人與團隊把 AI 接進真實工作：學會用、做出工具、讓網站被找到，到整個團隊導入。</p></header>
+<p class="page-lead">你想用 AI，卻還不確定它能幫你解決什麼？先從下面的問題，找到你現在的狀況。</p></header>
 <section class="svc-jump" aria-labelledby="jump-h">
-  <h2 id="jump-h">你現在遇到哪一種狀況？</h2>
+  <h2 id="jump-h">這些情況，你遇過幾個？</h2>
   <ul>{"".join(jumps)}</ul>
   <p class="svc-jump-note">還不確定需要哪一種？<a href="#ai-tool-consult">先從 1 小時 AI 工具諮詢開始（NT$500）</a></p>
 </section>
@@ -538,7 +547,7 @@ def services_page():
     ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": NAME, "url": SITE + "/services/",
            "email": EMAIL, "areaServed": "TW", "founder": {"@id": SITE + "/#person"},
            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "服務項目", "itemListElement": [
-               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{t}：{sol}"}} for t, _, _, _, sol, _, _, _ in SERVICES] + [
+               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{t}：{sol}"}} for t, _, _, _, _, _, sol, _, _, _ in SERVICES] + [
                {"@type": "Offer", "price": "500", "priceCurrency": "TWD", "url": SITE + "/services/#ai-tool-consult",
                 "itemOffered": {"@type": "Service", "name": "AI 工具諮詢：60 分鐘檢視工作流，推薦適合的 AI 工具"}}]}}]
     write("/services/", layout("服務", "分享、建構、優化、轉型：AI 應用講座、客製化 AI 與自動化流程、網站 SEO／AIEO 優化、企業 AI 導入。", body, "/services/", ld))

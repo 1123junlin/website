@@ -709,3 +709,6 @@ html,body{overflow-x:clip}
 @media (max-width:960px){.svc-jump ul{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.svc2-grid{grid-template-columns:1fr}.svc2{padding:26px 22px 22px}}
 @media (max-width:520px){.svc-jump ul{grid-template-columns:1fr;gap:10px}.svc-jump ul a{gap:6px;padding:16px 18px}}
+.svc2 h2{margin-bottom:14px}
+.svc2-impl{margin:0 0 14px;font-size:16px;color:var(--sub)}
+.svc2-pay{margin:0 0 20px;font-size:17px;font-weight:700;color:var(--sora-deep);border-left:3px solid var(--wakatake);padding-left:12px}
