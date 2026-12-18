@@ -474,6 +474,28 @@ def services_page():
 <header class="page-head"><h1>服務項目</h1>
 <p class="page-lead">從分享觀念、動手建構、優化網站到協助轉型，四種合作方式可以單獨進行，也可以一路陪到落地。</p></header>
 <div class="svc-list">{"".join(rows)}</div>
+<section class="consult" id="ai-tool-consult" aria-labelledby="consult-h">
+  <div class="consult-head">
+    <p class="consult-eb">1 對 1 諮詢</p>
+    <h2 id="consult-h">AI 工具諮詢</h2>
+    <p class="consult-lead">AI 工具多到選不完，不知道哪個真的適合自己？用一小時，先看懂你現在怎麼工作，再挑出真正幫得上忙的 AI 工具。</p>
+    <p class="consult-price"><b>NT$500</b><span>／60 分鐘</span></p>
+  </div>
+  <ol class="consult-steps">
+    <li><b>檢視你的工作流</b><span>聊聊你每天的工作內容，找出重複、耗時的環節。</span></li>
+    <li><b>找出能交給 AI 的地方</b><span>判斷哪些步驟適合用 AI 處理，哪些仍該由人把關。</span></li>
+    <li><b>推薦適合的工具</b><span>依你的工作需求，推薦合適的 AI 工具與上手方向。</span></li>
+  </ol>
+  <div class="consult-fit">
+    <p class="svc-refs-h">適合這樣的你</p>
+    <ul>
+      <li>想用 AI，卻不知道從哪個工具開始</li>
+      <li>試過幾個 AI 工具，但沒有真的省到時間</li>
+      <li>想幫團隊挑選合適的 AI 工具</li>
+    </ul>
+  </div>
+  <div class="btns"><a class="btn btn-main" href="mailto:{EMAIL}?subject=%E9%A0%90%E7%B4%84%20AI%20%E5%B7%A5%E5%85%B7%E8%AB%AE%E8%A9%A2">寄信預約諮詢</a></div>
+</section>
 <section class="svc-logic" aria-labelledby="logic-h">
   <h2 id="logic-h">我的設計邏輯</h2>
   <p>不論是哪一種合作，都從你的問題出發，照這條流程把 AI 接進真實工作。</p>
@@ -502,7 +524,9 @@ def services_page():
     ld = [{"@context": "https://schema.org", "@type": "ProfessionalService", "name": NAME, "url": SITE + "/services/",
            "email": EMAIL, "areaServed": "TW", "founder": {"@id": SITE + "/#person"},
            "hasOfferCatalog": {"@type": "OfferCatalog", "name": "服務項目", "itemListElement": [
-               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{t}：{d}"}} for t, _, _, d, _, _ in SERVICES]}}]
+               {"@type": "Offer", "itemOffered": {"@type": "Service", "name": f"{t}：{d}"}} for t, _, _, d, _, _ in SERVICES] + [
+               {"@type": "Offer", "price": "500", "priceCurrency": "TWD", "url": SITE + "/services/#ai-tool-consult",
+                "itemOffered": {"@type": "Service", "name": "AI 工具諮詢：60 分鐘檢視工作流，推薦適合的 AI 工具"}}]}}]
     write("/services/", layout("服務", "分享、建構、優化、轉型：AI 應用講座、客製化 AI 與自動化流程、網站 SEO／AIEO 優化、企業 AI 導入。", body, "/services/", ld))
 
 GALLERY = re.compile(r'(?:<p><img [^>]+></p>\s*){2,}')

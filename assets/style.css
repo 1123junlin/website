@@ -658,3 +658,24 @@ html,body{overflow-x:clip}
 .prose .video-cap{text-align:center;font-size:15px;color:var(--sub);margin:12px 0 0}
 .prose .video-cap+.short-link{margin-top:4px}
 .short-video.ig{aspect-ratio:auto;height:640px;background:#fff;border:1px solid var(--line)}
+
+/* AI 工具諮詢（服務頁單次諮詢） */
+.consult{margin-top:56px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:40px 44px;display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
+.consult-head{grid-column:1/-1}
+.consult-eb{font-size:13px;color:var(--wakatake);letter-spacing:.12em;margin:0 0 6px}
+.consult h2{font-family:var(--serif);font-size:clamp(24px,3vw,32px);margin:0 0 10px;letter-spacing:.06em}
+.consult-lead{color:var(--sub);margin:0 0 16px;max-width:36em}
+.consult-price{margin:0;display:inline-flex;align-items:baseline;gap:6px;background:var(--mist);border-radius:999px;padding:6px 18px}
+.consult-price b{font-size:26px;color:var(--sora-deep);letter-spacing:.02em}
+.consult-price span{color:var(--sub);font-size:15px}
+.consult-steps{list-style:none;margin:0;padding:0;counter-reset:cs}
+.consult-steps li{counter-increment:cs;position:relative;padding:0 0 18px 48px}
+.consult-steps li::before{content:counter(cs);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--sora);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.consult-steps b{display:block;font-size:18px}
+.consult-steps span{color:var(--sub);font-size:16px}
+.consult-fit{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;align-self:start}
+.consult-fit ul{list-style:none;margin:0;padding:0}
+.consult-fit li{padding:8px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.6}
+.consult-fit li:first-child{border-top:0}
+.consult .btns{grid-column:1/-1}
+@media (max-width:760px){.consult{grid-template-columns:1fr;padding:28px 22px;gap:24px}}
