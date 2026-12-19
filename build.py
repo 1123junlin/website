@@ -342,7 +342,7 @@ def home():
         ("2026.06.26", "AI 課程教學", "強化服務業人才韌性計畫：AI 新品需求預測與上市策略", None),
         ("2026.05.09", "大專生涯發展協會", "2026 志工大會", None),
     ]
-    interviews = [(e[0], e[1]) for e in EPISODES[:3]]  # 跟訪談分頁同一份資料，自動取最新 3 集
+    interviews = [(e[0], e[1], e[2]) for e in EPISODES[:3]]  # 跟訪談分頁同一份資料，自動取最新 3 集
     routes = [
         ("想邀請演講、課程或訪談", "AI 應用講座、課程規劃與節目訪談，來信附上主題、對象、時間與形式。", "看服務項目", "/services/"),
         ("想把 AI 導入工作流程", "從日常行政到團隊流程，找出能交給 AI 與自動化的環節。", "看作品", "/portfolio/"),
@@ -412,7 +412,7 @@ def home():
     <p class="eb light"><i></i>Interview</p>
     <h2>訪談節目</h2>
     <p>AllPlayer Studio 品牌主持，與各領域經營者對談。</p>
-    <ul class="band-list">{"".join(f'<li><span>SalesWhat {n}</span>{esc(t)}</li>' for n,t in interviews)}</ul>
+    <div class="ep-cards">{"".join(f'<a class="ep-card" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener" aria-label="觀看 SalesWhat {n} {esc(t)}"><span class="ep-thumb"><img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="SalesWhat {n} {esc(t)} 影片縮圖" loading="lazy" width="480" height="270"><i class="ep-play" aria-hidden="true"></i></span><span class="ep-meta"><span>SalesWhat {n}</span>{esc(t)}</span></a>' for n,t,v in interviews)}</div>
     <a class="btn btn-gold" href="/interview/">全部訪談</a>
   </div>
 </div></section>

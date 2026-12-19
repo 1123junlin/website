@@ -732,3 +732,14 @@ html,body{overflow-x:clip}
 .svc2-kw{margin:-8px 0 16px;font-size:15px;color:var(--sora-deep);font-weight:700;letter-spacing:.04em}
 .help-kw{font-size:14px;color:var(--wakatake);font-weight:700;letter-spacing:.04em}
 .help-grid h3{font-family:var(--serif);font-size:20px;line-height:1.5;margin:0}
+/* 首頁訪談縮圖卡 */
+.ep-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:8px 0 32px}
+.ep-card{display:block;color:#fff;text-decoration:none;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);transition:transform .25s,background .25s}
+.ep-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.ep-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#0d1f2a}
+.ep-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ep-play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.85)}
+.ep-play::after{content:'';position:absolute;left:22px;top:17px;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.ep-meta{display:block;padding:14px 16px 18px;font-size:16px;line-height:1.5}
+.ep-meta span{display:block;font-size:13px;color:#cfe6da;letter-spacing:.08em;margin-bottom:4px}
+@media (max-width:760px){.ep-cards{grid-template-columns:1fr;gap:18px}}
