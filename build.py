@@ -694,6 +694,7 @@ ABOUT_CSS = """<style>
 .abx-list b{display:block;font-size:18px}
 .abx-qa h3{font-size:19px;line-height:1.6;margin:24px 0 4px;font-weight:700}
 .abx-qa p{margin:0;max-width:40em}
+.abx-note{margin:16px 0 0;font-size:16px;line-height:1.75}
 .abx-upd{margin:40px 0 0;font-size:15px;color:var(--sub)}
 @media (max-width:760px){
 .abx section{margin-top:48px}
@@ -735,7 +736,7 @@ def about_page():
 <dl class="abx-facts">{dl}</dl></div></div>
 <section aria-labelledby="ab-svc"><h2 id="ab-svc">我可以協助什麼</h2><ul class="abx-svc">{svc}</ul></section>
 <section aria-labelledby="ab-job"><h2 id="ab-job">職涯經歷</h2><ul>{jobs}</ul></section>
-<section id="certs" aria-labelledby="ab-cert"><h2 id="ab-cert">認證與證照</h2><ul>{certs}</ul></section>
+<section id="certs" aria-labelledby="ab-cert"><h2 id="ab-cert">認證與證照</h2><ul>{certs}</ul><p class="abx-note">證書上的賴廷豪為賴俊燐改名前的姓名。</p></section>
 <section aria-labelledby="ab-pub"><h2 id="ab-pub">教學、主持與媒體報導</h2><ul class="abx-list">
 <li><b>AI 課程教學</b>明志科大「強化服務業人才韌性計畫」，2026 年 6 月。</li>
 <li><b>訪談節目主持</b>AllPlayer Studio「SalesWhat」，與各領域經營者對談。<a href="/interview/">看訪談</a></li>
@@ -744,7 +745,7 @@ def about_page():
 <p class="abx-upd">最後更新：<time datetime="{ABOUT_UPDATED}">{zh_date(ABOUT_UPDATED)}</time></p></div>"""
     person = {k: v for k, v in PERSON_LD.items() if k != "@context"}
     person.update({
-        "alternateName": PERSON_LD["alternateName"] + ["Rex"], "description": ABOUT_DESC,
+        "alternateName": PERSON_LD["alternateName"] + ["Rex", "賴廷豪", "TingHao Lai"], "description": ABOUT_DESC,
         "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "description": d, "credentialCategory": c,
                            "recognizedBy": {"@type": "Organization", "name": org}}
                           for (n, org, d, _, _), c in zip(ABOUT_CERTS, ("certification", "certificate"))],
