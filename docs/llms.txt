@@ -10,7 +10,7 @@
 - [AI 工具諮詢](https://1123junlin.com/services/#ai-tool-consult)：1 對 1 諮詢 60 分鐘 NT$500，檢視你的工作流程，推薦適合的 AI 工具。
 
 ## 頁面
-- [關於我](https://1123junlin.com/about/)
+- [關於我](https://1123junlin.com/about/)：賴俊燐（JunLin）是台灣的 AI 應用師，現任白袍人生學院特助兼 AI 應用師，曾任工研院課程規劃管理師。提供 AI 教育訓練、客製 AI 工具與自動化、網站 SEO／AIEO 優化與企業 AI 導入。
 - [服務](https://1123junlin.com/services/)
 - [作品](https://1123junlin.com/portfolio/)
 - [訪談](https://1123junlin.com/interview/)

@@ -646,6 +646,116 @@ def portfolio_page():
     write("/portfolio/", layout("作品", "賴俊燐（JunLin）的作品：AI 工具、AI 作圖海報、短影音剪輯、AI 自動影音剪輯、ITI4 網站建置與 Claude 串 GitHub 投票系統。", body, "/portfolio/"))
 
 
+# ---------- 關於我 ----------
+ABOUT_UPDATED = "2026-12-21"
+ABOUT_DESC = "賴俊燐（JunLin）是台灣的 AI 應用師，現任白袍人生學院特助兼 AI 應用師，曾任工研院課程規劃管理師。提供 AI 教育訓練、客製 AI 工具與自動化、網站 SEO／AIEO 優化與企業 AI 導入。"
+ABOUT_JOBS = [
+    ("現職", "白袍人生學院", "特助兼 AI 應用師", ["課程執行", "網站維護", "AI 加速行政效率"],
+     "/images/2026/07/20060701-ljl.jpg", "賴俊燐於白袍人生學院擔任特助兼AI應用師", "50% 72%"),
+    ("曾任", "財團法人工業技術研究院（工研院）", "課程規劃管理師", ["課程規劃與執行", "參與政府人培計畫"],
+     "/images/2026/07/20260102-ljl.jpg", "賴俊燐於財團法人工業技術研究院擔任課程規劃管理師", "50% 60%"),
+    ("曾任", "廣運機械股份有限公司", "業務專員", ["產品銷售", "專案管理"],
+     "/images/2026/07/20230118-lth.png", "賴俊燐於廣運機械股份有限公司擔任業務專員", "50% 40%"),
+]
+ABOUT_CERTS = [
+    ("Gemini Certified Educator", "Google for Education", "Google AI 教育應用認證，效期 2025 年 9 月至 2028 年 9 月。",
+     "/images/2026/07/0713genimi.jpg", "Gemini Certified Educator 認證證書，Google for Education 核發"),
+    ("AI 精準個性行銷：全通路商務與 AI 實作應用班", "經濟部商業發展署", "商業服務業 AI 人才培育計畫，培訓 18 小時，委託工研院辦理。",
+     "/images/2026/08/AI-Certification-2.jpg", "經濟部商業發展署「AI 精準個性行銷：全通路商務與 AI 實作應用班」培訓證書"),
+]
+ABOUT_NEWS = "http://www.pacificnews.com.tw/shownews.php?postnewsid=17&titleid=103217"
+ABOUT_CSS = """<style>
+.abx{padding-bottom:80px}
+.abx h2{font-family:var(--serif);font-size:clamp(24px,3vw,30px);line-height:1.45;letter-spacing:.04em;margin:0 0 20px}
+.abx section{margin-top:64px;scroll-margin-top:84px}
+.abx ul,.abx dl{list-style:none;margin:0;padding:0}
+.abx-top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start}
+.abx-top>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:14px}
+.abx-lead{font-size:20px;line-height:1.8;margin:0 0 20px}
+.abx-facts div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.abx-facts div:last-child{border-bottom:1px solid var(--line)}
+.abx-facts dt{color:var(--sub);font-size:16px}
+.abx-facts dd{margin:0;font-size:17px;line-height:1.7}
+.abx-svc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.abx-svc a{display:block;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.abx-svc a:hover{border-color:var(--sora)}
+.abx-svc b{display:block;font-size:18px;line-height:1.6;color:var(--sora-deep)}
+.abx-svc span{display:block;font-size:16px;line-height:1.7;color:var(--sub);margin-top:4px}
+.abx-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.abx-row:last-child{border-bottom:1px solid var(--line)}
+.abx-row img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--surface)}
+.abx-row img.fit{object-fit:contain;border:1px solid var(--line)}
+.abx-row h3{font-size:20px;line-height:1.55;margin:0;font-weight:700}
+.abx-row p{margin:2px 0 0;font-size:17px;line-height:1.75}
+.abx-row .org{color:var(--sora-deep);font-weight:500}
+.abx-when{display:inline-block;font-size:15px;line-height:1.5;padding:2px 12px;border-radius:999px;background:var(--mist);color:var(--sora-deep);margin-bottom:6px}
+.abx-list li{padding:16px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.75}
+.abx-list li:last-child{border-bottom:1px solid var(--line)}
+.abx-list b{display:block;font-size:18px}
+.abx-qa h3{font-size:19px;line-height:1.6;margin:24px 0 4px;font-weight:700}
+.abx-qa p{margin:0;max-width:40em}
+.abx-upd{margin:40px 0 0;font-size:15px;color:var(--sub)}
+@media (max-width:760px){
+.abx section{margin-top:48px}
+.abx-top{grid-template-columns:1fr;gap:24px}
+.abx-top>img{aspect-ratio:1/1;order:0}
+.abx-lead{font-size:18px}
+.abx-svc{grid-template-columns:1fr}
+.abx-row{grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:start}
+.abx-row h3{font-size:18px}
+.abx-row p{font-size:16px}
+}
+</style>"""
+
+def about_page():
+    facts = [
+        ("現職", "白袍人生學院 特助兼 AI 應用師"),
+        ("曾任", "工研院 課程規劃管理師、廣運機械 業務專員"),
+        ("專長", "AI 應用規劃、工作流程自動化、課程規劃與執行、網站 SEO／AIEO"),
+        ("主持", '<a href="/interview/">AllPlayer Studio「SalesWhat」訪談節目</a>品牌主持'),
+        ("證照", '<a href="#certs">Gemini Certified Educator</a>'),
+        ("其他稱呼", "JunLin、Rex（講座與社群使用）"),
+    ]
+    dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)
+    svc = "".join(f'<li><a href="/services/#{x[2]}"><b>{esc(x[3])}</b><span>{esc(x[7])}</span></a></li>' for x in SERVICES)
+    jobs = "".join(f'<li class="abx-row"><img src="{img}" alt="{esc(alt)}" style="object-position:{pos}" loading="lazy" decoding="async">'
+                   f'<div><span class="abx-when">{w}</span><h3>{esc(org)}</h3><p class="org">{esc(role)}</p><p>{"、".join(map(esc, duty))}</p></div></li>'
+                   for w, org, role, duty, img, alt, pos in ABOUT_JOBS)
+    certs = "".join(f'<li class="abx-row"><a href="{img}" aria-label="看{esc(n)}證書原圖"><img class="fit" src="{img}" alt="{esc(alt)}" loading="lazy" decoding="async"></a>'
+                    f'<div><h3>{esc(n)}</h3><p class="org">{esc(org)}</p><p>{esc(d)}</p></div></li>' for n, org, d, img, alt in ABOUT_CERTS)
+    qa = [
+        ("賴俊燐和 JunLin、Rex 是同一個人嗎？", "是。賴俊燐在網站與品牌上使用 JunLin，在講座與社群帳號使用 Rex。"),
+        ("賴俊燐可以提供哪些協助？", "主要有四項：" + "；".join(x[3].replace("・", "、") for x in SERVICES) + "。另有 1 對 1 AI 工具諮詢，60 分鐘 NT$500。"),
+        ("要怎麼聯絡賴俊燐？", f"寄信到 {EMAIL}，說明主題、對象、時間與形式即可。"),
+    ]
+    qah = "".join(f"<h3>{esc(q)}</h3><p>{esc(a)}</p>" for q, a in qa)
+    body = f"""{ABOUT_CSS}<div class="wrap abx"><header class="page-head"><h1>關於賴俊燐（JunLin）</h1></header>
+<div class="abx-top"><img src="{PORTRAIT}" alt="賴俊燐（JunLin）個人照" fetchpriority="high">
+<div><p class="abx-lead"><strong>賴俊燐（JunLin）是台灣的 AI 應用師</strong>，協助個人與企業把 AI 變成每天真正能用的工具。</p>
+<dl class="abx-facts">{dl}</dl></div></div>
+<section aria-labelledby="ab-svc"><h2 id="ab-svc">我可以協助什麼</h2><ul class="abx-svc">{svc}</ul></section>
+<section aria-labelledby="ab-job"><h2 id="ab-job">職涯經歷</h2><ul>{jobs}</ul></section>
+<section id="certs" aria-labelledby="ab-cert"><h2 id="ab-cert">認證與證照</h2><ul>{certs}</ul></section>
+<section aria-labelledby="ab-pub"><h2 id="ab-pub">教學、主持與媒體報導</h2><ul class="abx-list">
+<li><b>AI 課程教學</b>明志科大「強化服務業人才韌性計畫」，2026 年 6 月。</li>
+<li><b>訪談節目主持</b>AllPlayer Studio「SalesWhat」，與各領域經營者對談。<a href="/interview/">看訪談</a></li>
+<li><b>媒體報導</b>《太平洋日報》2026 年 9 月 30 日報導第三屆 TEDxRenaiRoad，賴俊燐為志工團隊成員。<a href="{esc(ABOUT_NEWS)}" target="_blank" rel="noopener">看報導</a>、<a href="/images/2026/10/TEDx%E6%96%B0%E8%81%9E%E5%A0%B1%E5%B0%8E.jpg">看報紙版面</a></li></ul></section>
+<section class="abx-qa" aria-labelledby="ab-qa"><h2 id="ab-qa">常被問到的問題</h2>{qah}</section>
+<p class="abx-upd">最後更新：<time datetime="{ABOUT_UPDATED}">{zh_date(ABOUT_UPDATED)}</time></p></div>"""
+    person = {k: v for k, v in PERSON_LD.items() if k != "@context"}
+    person.update({
+        "alternateName": PERSON_LD["alternateName"] + ["Rex"], "description": ABOUT_DESC,
+        "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": n, "description": d, "credentialCategory": c,
+                           "recognizedBy": {"@type": "Organization", "name": org}}
+                          for (n, org, d, _, _), c in zip(ABOUT_CERTS, ("certification", "certificate"))],
+        "subjectOf": {"@type": "NewsArticle", "url": ABOUT_NEWS, "headline": "舞台內外散發築夢的光芒", "datePublished": "2026-09-30",
+                      "publisher": {"@type": "Organization", "name": "太平洋日報"}},
+    })
+    ld = [{"@context": "https://schema.org", "@type": "ProfilePage", "url": SITE + "/about/", "name": "關於賴俊燐（JunLin）",
+           "inLanguage": "zh-Hant-TW", "dateModified": ABOUT_UPDATED + "T00:00:00+08:00", "mainEntity": person}]
+    write("/about/", layout("關於賴俊燐（JunLin）", ABOUT_DESC, body, "/about/", ld))
+
+
 # ---------- 訪談頁 ----------
 EPISODES = [
     ("#026", "筑今數位設計創辦人－游思潔 Jacy", "lpTH51mgbzg"),
@@ -910,7 +1020,7 @@ def extras():
     llms = [f"# {NAME}", "", f"> {DESC}。", "",
             "## 服務"] + [f"- [{t}：{kw}]({SITE}/services/#{aid})：{prob}{sol}" for t, _, aid, kw, prob, _, _, sol, _, _, _ in SERVICES] + \
            [f"- [AI 工具諮詢]({SITE}/services/#ai-tool-consult)：1 對 1 諮詢 60 分鐘 NT$500，檢視你的工作流程，推薦適合的 AI 工具。", "",
-            "## 頁面"] + [f"- [{pages[s]['title']}]({SITE}{pages[s]['path']})" for s in PAGE_ORDER] + \
+            "## 頁面"] + [f"- [{pages[s]['title']}]({SITE}{pages[s]['path']})" + (f"：{ABOUT_DESC}" if s == "about" else "") for s in PAGE_ORDER] + \
            ["", "## 文章"] + [f"- [{p['title']}]({SITE}{p['path']})：{p.get('description','')}" for p in posts]
     (OUT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
     for old_path, new_path in REDIRECTS.items():
@@ -936,6 +1046,7 @@ if __name__ == "__main__":
     home()
     for s in PAGE_ORDER:
         page(s)
+    about_page()
     services_page()
     portfolio_page()
     interview_page()
