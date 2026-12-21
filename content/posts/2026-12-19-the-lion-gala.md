@@ -86,6 +86,8 @@ description: 2026/12/19 晚上的「精銳 IP × 闊界整合｜大獅之夜」�
 
 謝謝老獅說媒體學院創辦人 Lion，辦了這樣一場讓不同產業跨界交流的晚上。也謝謝白袍人生學院創辦人[張益豪院長](https://drhao33.com/)，讓我有機會參與這一天。
 
+也謝謝 [SENZFOR 企業成長平台](https://senzfor.com/) 創辦人 [Lulu](https://www.facebook.com/LuluCH0908?locale=zh_TW)，幫大家製作了精美的識別證，以及當天晚上交流與報到使用的互動式網站。
+
 ---
 
 **關於本文**
