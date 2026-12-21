@@ -26,7 +26,7 @@ description: 2026/12/19 晚上的「精銳 IP × 闊界整合｜大獅之夜」�
 
 ## 一條掛繩，走進大獅之夜
 
-![大獅之夜 The Lion Gala 的入場掛牌，深藍底與叢林花草，印著燙金的「大獅之夜」與 THE GRAND LION・闊界年末聚](/images/2026/12/1219-liongala-badge.jpg "大獅之夜的入場掛牌")
+![大獅之夜 The Lion Gala 的入場掛牌，深藍底與叢林花草，印著燙金的「大獅之夜」與 THE GRAND LION・闊界年末聚](/images/2026/12/1219-liongala-badge-full.jpg "大獅之夜的入場掛牌")
 
 這是當晚的入場掛牌。深藍色的底，配上夜晚叢林的花草，中間是燙金的「大獅之夜」和一頭線條俐落的獅子，下方寫著「THE GRAND LION・闊界年末聚」。
 
