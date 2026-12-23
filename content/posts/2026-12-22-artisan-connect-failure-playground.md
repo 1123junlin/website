@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 職人交流趣, 失敗遊樂園, 闊界, 人脈交流, Ruby有畫直說, 不小王子, 創業交流
 audience: 對跨領域交流、創業人脈有興趣的人，以及想了解職人交流趣活動的讀者
 url: https://1123junlin.com/2026/12/22/artisan-connect-failure-playground/
-featured_image: /images/2026/12/1222-connect-cover.jpg
+featured_image: /images/2026/12/1222-connect-thumb.jpg
 hero_image: /images/2026/12/1222-connect-cover.jpg
 hero_caption: 職人交流趣－創業人脈建立大會－失敗遊樂園，2026.12.22 19:00–21:30
 description: 2026/12/22 晚上，我在不小王子的邀請下，參加了 Ruby 主辦的「職人交流趣－創業人脈建立大會－失敗遊樂園」。從 12/19 近 700 人的大獅之夜，到三天後限額 16 位的甜點店交流會，這篇記下我對「邀請」與「闊界」的體會，也謝謝每一位把我帶進新圈子的人。
