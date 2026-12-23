@@ -6,7 +6,7 @@ category: 活動記錄
 tags: SENZFOR, 線上課程, 專案管理, 課程運營, RACI, 關係人地圖, 分組討論, 實作課程
 audience: 經營線上課程的講師與團隊、課程專案 PM、行政與營運夥伴，以及喜歡動手學習的人
 url: https://1123junlin.com/2026/12/21/online-course-project-operations/
-featured_image: /images/2026/12/1221-course-ops-cover-v3.jpg
+featured_image: /images/2026/12/1221-course-ops-cover-v4.jpg
 hero_image: /images/2026/12/1221-course-ops-lecture.jpg
 hero_caption: 線上課程專案運營實戰：Lulu 講解「關係人地圖」，會影響專案、或被專案影響的人，都要在開工前被看見
 description: 2026/12/21 參加 SENZFOR 企業成長平台主辦、Lulu 主講的「線上課程專案運營實戰」，一整天 10 點到 17 點，幾乎每一段講解後都接著分組討論與動手實作。這篇記下我最喜歡的上課方式，以及從目標、關係人、RACI、排程到一頁式報表，我在實作中學到的事。
