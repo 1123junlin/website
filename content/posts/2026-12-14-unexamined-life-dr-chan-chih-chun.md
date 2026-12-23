@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 白袍人生學院, 詹智鈞醫師, 未經檢驗的人生, AI 時代, 身份轉換, 職涯反思
 audience: 正在經歷身份轉換的醫療人、工作者與創業者，以及在 AI 時代重新思考自己價值的人
 url: https://1123junlin.com/2026/12/14/unexamined-life-dr-chan-chih-chun/
-featured_image: /images/cards/2026-12-14-unexamined-life-dr-chan-chih-chun.jpg
+featured_image: /images/thumbs/2026-12-14-unexamined-life-dr-chan-chih-chun.jpg
 hero_image: /images/2026/12/1214-identity-dm.jpg
 hero_caption: 白袍人生學院 12 月主題月：12/14 詹智鈞醫師「未經檢驗的人生，不值得活！」
 description: 白袍人生學院 12 月主題月第二堂，詹智鈞醫師從醫師、工會理事長到診所院長，分享一路的身份轉換。講堂最後一張投影片問：拿掉我身上的所有頭銜，我是誰？這篇心得以這個問題為主軸，寫下我在 AI 時代對頭銜、初心與自我價值的反思。

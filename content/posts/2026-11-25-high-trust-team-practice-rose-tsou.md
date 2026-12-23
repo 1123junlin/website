@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 高信任團隊, 團隊溝通, 鄒開蓮, 專案管理
 audience: 團隊主管、專案管理者與幕後特助，想讓團隊卡關早點說、承諾不漏接的人
 url: https://1123junlin.com/2026/11/25/high-trust-team-practice-rose-tsou/
-featured_image: /images/cards/2026-11-25-high-trust-team-practice-rose-tsou.jpg
+featured_image: /images/thumbs/2026-11-25-high-trust-team-practice-rose-tsou.jpg
 share_image: /images/2026/11/1125-high-trust-team-fb-share.jpg
 hero_image: /images/2026/11/1125-high-trust-team-fb-share.jpg
 hero_caption: 高信任團隊，是做出來的：我從課堂帶走的三個重點——卡關早點說、分歧攤開談、承諾交給系統

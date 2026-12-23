@@ -6,7 +6,7 @@ category: 知識觀點
 tags: Meta Muse, muse.ai, AI 代理, AI Agent, AI 工具比較, 診所 AI 應用
 audience: 想了解 Meta Muse 能做什麼、值不值得用的一般使用者，以及想把 AI 代理用在工作上的醫師、診所與行政人員
 url: https://1123junlin.com/2026/12/10/meta-muse-ai-agent-taiwan-guide/
-featured_image: /images/cards/2026-12-10-meta-muse-ai-agent-taiwan-guide.jpg
+featured_image: /images/thumbs/2026-12-10-meta-muse-ai-agent-taiwan-guide.jpg
 hero_image: /images/2026/12/1210-muse-cover.jpg
 hero_caption: Meta Muse 於 2026 年 12 月 10 日在台灣上線
 description: Meta 個人 AI 代理 Muse 於 2026 年 12 月 10 日在台灣上線。本文整理 Muse 是什麼、能做什麼、台灣可用的 11 家合作服務、免費與付費方案（強力 NT$650、極致 NT$3,300）、與 ChatGPT 等聊天型 AI 和 n8n 等自動化工具的比較，以及醫師與診所使用時的隱私注意事項。

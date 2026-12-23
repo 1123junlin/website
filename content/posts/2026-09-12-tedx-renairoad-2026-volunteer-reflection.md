@@ -6,7 +6,7 @@ category: 活動記錄
 tags: TEDxRenaiRoad, TEDx 志工, What Makes Us Human, AI 時代
 audience: 想當 TEDx 志工的人，以及對 TEDxRenaiRoad 2026 講者分享有興趣的讀者
 url: https://1123junlin.com/2026/09/12/tedx-renairoad-2026-volunteer-reflection/
-featured_image: /images/cards/2026-09-12-tedx-renairoad-2026-volunteer-reflection.jpg
+featured_image: /images/thumbs/2026-09-12-tedx-renairoad-2026-volunteer-reflection.jpg
 description: 擔任第三屆 TEDxRenaiRoad 志工是什麼體驗？從魏海敏、許秉權、李讓與吳力勻的分享，重新思考 AI 時代中真正讓我們成為人的力量。
 ---
 

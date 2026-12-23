@@ -6,7 +6,7 @@ category: 知識觀點
 tags: Dyson CameraJet, 智慧牙刷, AI 硬體, 健康科技
 audience: 關注 AI 與健康科技的科技業人士、醫療工作者，以及對智慧牙刷好奇的人
 url: https://1123junlin.com/2026/09/02/dyson-camerajet-ai-toothbrush/
-featured_image: /images/cards/2026-09-02-dyson-camerajet-ai-toothbrush.jpg
+featured_image: /images/thumbs/2026-09-02-dyson-camerajet-ai-toothbrush.jpg
 description: 先說結論：Dyson CameraJet 最值得科技業關注的，不是「牙刷裝了一顆相機」，而是 AI 開始從提供資訊，走向控制硬體並協助執行動作。
 ---
 

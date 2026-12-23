@@ -6,7 +6,7 @@ category: 知識觀點
 tags: Meta Muse, muse.ai, AI 代理, AI 資安, 權限設定, 個資保護
 audience: 已經下載或正在考慮使用 Meta Muse 的人，以及要替團隊評估 AI 代理工具的行政與管理者
 url: https://1123junlin.com/2026/12/11/meta-muse-permission-risk-analysis/
-featured_image: /images/cards/2026-12-11-meta-muse-permission-risk-analysis.jpg
+featured_image: /images/thumbs/2026-12-11-meta-muse-permission-risk-analysis.jpg
 hero_image: /images/2026/12/1211-muse-risk-cover.jpg
 hero_caption: Meta Muse 台灣上線第二天，社群上出現大量災情與勸退文
 description: Meta 個人 AI 代理 Muse 於 2026 年 12 月 10 日在台灣上線，隔天社群出現帳號異常、AI 讀到太多個資、誤刪信件等疑慮。本文整理目前的災情類型、哪些已確認、哪些仍待查，並說明其中有不少風險可以靠權限設定降低。本文提供避免權限給太多的方法、權限紅綠燈與 5 步驟自保設定。

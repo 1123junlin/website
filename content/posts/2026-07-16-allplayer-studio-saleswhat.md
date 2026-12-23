@@ -7,7 +7,7 @@ category: 知識觀點
 tags: AllPlayer Studio, SalesWhat, 李富城, 氣象, 終身學習
 audience: 對氣象專業與終身學習有興趣、想聽資深專業者人生經驗的讀者
 url: https://1123junlin.com/2026/07/16/allplayer-studio-saleswhat/
-featured_image: /images/cards/2026-07-16-allplayer-studio-saleswhat.jpg
+featured_image: /images/thumbs/2026-07-16-allplayer-studio-saleswhat.jpg
 description: 專訪 AllPlayer Studio 李富城主播後最深的體會是：真正的氣象專業，不是誰說得準，而是所有判斷都必須建立在科學依據與資料分析之上。
 ---
 

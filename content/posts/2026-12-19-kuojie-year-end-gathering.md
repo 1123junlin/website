@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 闊界年末聚, 白袍人生學院, 老獅說媒體學院, 醫療商模化, 商業模式, Pitch, 旭榮集團, SparkLabs Taiwan, SENZFOR
 audience: 想把專業變成事業的醫師、對醫療領域有興趣的企業家，以及正在打磨商業模式的創業者
 url: https://1123junlin.com/2026/12/19/kuojie-year-end-gathering/
-featured_image: /images/cards/2026-12-19-kuojie-year-end-gathering.jpg
+featured_image: /images/thumbs/2026-12-19-kuojie-year-end-gathering.jpg
 hero_image: /images/2026/12/1219-kuojie-hosts.jpg
 hero_caption: 闊界年末聚｜醫療商模化 × 商業健康化，主辦單位老獅說媒體學院，協辦單位白袍人生學院
 description: 2026/12/19 13:45–17:45 在大直典華 3F 光影廳舉辦的闊界年末聚，30 多位醫師與 30 多位企業家同桌交流、分組 Pitch，設計可以落地的商業模型。旭榮集團執行董事黃冠華 Sunny 與 SparkLabs Taiwan 的 Edgar 擔任評審，點評每一組可以落地之處與可能的風險。這篇記下我在現場看見與學到的事。

@@ -4,7 +4,7 @@ slug: ai-subscription-subsidy-taiwan
 date: 2026-12-04T19:00:00+08:00
 category: 知識觀點
 url: https://1123junlin.com/2026/12/04/ai-subscription-subsidy-taiwan/
-featured_image: /images/cards/2026-12-04-ai-subscription-subsidy-taiwan.jpg
+featured_image: /images/thumbs/2026-12-04-ai-subscription-subsidy-taiwan.jpg
 hero_image: /images/2026/12/1204-ai-subscription-subsidy-cover.jpg
 hero_caption: 付費 AI 訂閱費的政府補助：台北市、新竹市、產業新尖兵與台大 AI-light 一次整理
 description: 整理 2026 年台灣個人訂閱付費 AI 工具（ChatGPT、Claude、Gemini、Canva 等）的補助：台北市青年 AI 工具補助、新竹市 AI 領航青年數位工具補助、勞動部產業新尖兵 2027 新增 AI 工具訂閱補助，以及台大 AI-light 獎助計畫，附申請流程圖卡、資格比較表與送件檢查清單。
