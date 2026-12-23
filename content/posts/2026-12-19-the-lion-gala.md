@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 大獅之夜, 闊界, 跨產業交流, 精銳 IP × 闊界整合, 老獅說媒體學院, 白袍人生學院
 audience: 對跨界交流、企業與醫療合作有興趣的人，以及想了解大獅之夜活動的讀者
 url: https://1123junlin.com/2026/12/19/the-lion-gala/
-featured_image: /images/2026/12/1219-liongala-cover.jpg
+featured_image: /images/cards/2026-12-19-the-lion-gala.jpg
 hero_image: /images/2026/12/1219-liongala-kv.jpg
 hero_caption: 精銳 IP × 闊界整合｜大獅之夜 The Lion Gala，2026.12.19 18:30–22:00
 description: 2026/12/19 晚上的「精銳 IP × 闊界整合｜大獅之夜」，近 700 人的會場裡，坐著來自不同產業、不同領域的企業老闆與醫師院長。「闊界」，就是打開產業之間的邊界，讓跨產業交流真正發生。這篇記下我那晚看見與學到的事。

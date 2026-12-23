@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 短影音, IP 定位, 變現路徑, 操盤手, 老獅說
 audience: 經營短影音的專業者、想打造個人品牌的人，以及幕後的內容企劃
 url: https://1123junlin.com/2026/10/15/short-video-ip-strategy-course-notes/
-featured_image: /images/2026/10/S__292265986.jpg
+featured_image: /images/cards/2026-10-15-short-video-ip-strategy-course-notes.jpg
 description: 參加老獅說自媒體學院「精銳IP 短影音操盤策略班」後的心得：有流量、有轉化之後，真正要回答的是商業模式怎麼變現。
 ---
 

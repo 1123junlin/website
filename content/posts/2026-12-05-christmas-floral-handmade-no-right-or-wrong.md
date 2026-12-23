@@ -4,7 +4,7 @@ slug: christmas-floral-handmade-no-right-or-wrong
 date: 2026-12-05T21:00:00+08:00
 category: 生活
 url: https://1123junlin.com/2026/12/05/christmas-floral-handmade-no-right-or-wrong/
-featured_image: /images/2026/12/1205-floral-cover.jpg
+featured_image: /images/cards/2026-12-05-christmas-floral-handmade-no-right-or-wrong.jpg
 hero_image: /images/2026/12/1205-floral-cover.jpg
 hero_caption: 在恩熙花藝美學的聖誕花藝課，完成屬於自己的聖誕花樹
 description: 參加恩熙花藝美學的聖誕花藝課，從綠色枝葉打底、插上紅色康乃馨，到最後點綴滿天星。習慣找標準答案、做 SOP 的我，在一盆花裡學到：手作沒有對錯，只有你的樣子。

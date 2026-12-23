@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 台灣醫療科技展, 智慧醫療, AI 衛教, 生命徵象, 醫療影像, 數位孿生
 audience: 關心醫療 AI 落地的醫師、護理與醫療行政工作者，以及想了解智慧醫療趨勢的人
 url: https://1123junlin.com/2026/12/06/healthcare-expo-taiwan-2026-ai-reflection/
-featured_image: /images/2026/12/1206-expo-cover.jpg
+featured_image: /images/cards/2026-12-06-healthcare-expo-taiwan-2026-ai-reflection.jpg
 hero_image: /images/2026/12/1206-expo-selfie.jpg
 hero_caption: 2026 年 12 月 6 日，台灣醫療科技展最後一天，南港展覽館一館主入口
 description: 2026 台灣醫療科技展最後一天，我沿著三條主軸看展：AI 衛教、生命徵象的即時量測與傳遞、影像視覺與 AI 的結合。從科技業 PM 走到醫療教育的幕後，我在展場裡最大的體會是：AI 真正的價值，不是取代人，而是讓醫療更早看見人。

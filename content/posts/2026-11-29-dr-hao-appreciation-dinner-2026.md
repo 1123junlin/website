@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 白袍人生學院, 感謝祭, 個人成長, 原子習慣, 醫師社群
 audience: 正在找成長環境的專業工作者，以及對白袍人生學院社群有興趣的醫師
 url: https://1123junlin.com/2026/11/29/dr-hao-appreciation-dinner-2026/
-featured_image: /images/2026/11/1128-appreciation-group.jpg
+featured_image: /images/cards/2026-11-29-dr-hao-appreciation-dinner-2026.jpg
 hero_image: /images/2026/11/1128-appreciation-group.jpg
 hero_caption: 2026 白袍人生學院感謝祭，2026 年 11 月 28 日於台北漢來大飯店，會員醫師們的大合照
 description: 2026 白袍人生學院感謝祭上，李宜靜醫師分享加入白院一年從低潮到萬眾矚目的故事，讓我更確定：一個人的成長，需要把自己浸泡在對的環境。從科技業轉到醫界，我也在白院被這樣的環境慢慢改變，從只想把事做好，到學會看見人、找到節奏。

@@ -6,7 +6,7 @@ category: 知識觀點
 tags: 管理觀念, 人資, 顧問式銷售, 會議效能, 跨部門協作, 人才招募, 績效管理, SENZFOR
 audience: 企業主、部門主管、人資與行政夥伴，以及正在思考如何把工具或服務推薦給企業的人
 url: https://1123junlin.com/2026/12/16/everyone-busy-no-one-sees-the-whole-picture/
-featured_image: /images/2026/12/1217-senzfor-cover.jpg
+featured_image: /images/cards/2026-12-16-everyone-busy-no-one-sees-the-whole-picture.jpg
 hero_image: /images/2026/12/1217-senzfor-day.jpg
 hero_caption: 「這家企業的一天」：每個人都很忙，卻沒有一個人能看見全局（圖片出自 SENZFOR 企業成長平台簡報）
 description: 老闆等數字、主管追進度、人資被表單淹沒、員工忙著回覆主管：每個人都很忙，卻沒有人看見全局。這篇整理我收穫的 7 個管理與人資觀念：先同理「我為什麼需要？」、情境比功能重要、招募與新人第一天、拉人上來前的兩個問題、績效要及時對齊、會議是跨部門的破口，以及 AI 可以追蹤但責任不可代理。

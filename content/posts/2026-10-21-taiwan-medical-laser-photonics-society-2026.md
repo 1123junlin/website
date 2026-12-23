@@ -6,6 +6,7 @@ category: 活動記錄
 tags: 台灣醫用雷射光電學會, 眼周年輕化, 數位護城河, 張益豪醫師
 audience: 醫美與皮膚科醫療團隊，以及以非醫師身分參與醫學會的工作者
 url: https://1123junlin.com/2026/10/21/taiwan-medical-laser-photonics-society-2026/
+featured_image: /images/cards/2026-10-21-taiwan-medical-laser-photonics-society-2026.jpg
 description: 非醫師的我參加 2026 年 10 月 18 日台灣醫用雷射光電學會秋季年會，記錄陳建名醫師眼周整合治療講題的啟發，以及張益豪醫師「AI 時代的數位護城河」的聽講心得。
 ---
 
