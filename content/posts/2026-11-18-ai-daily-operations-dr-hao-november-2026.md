@@ -6,7 +6,7 @@ category: 活動記錄
 tags: AI 導入, 工作流程, 資安分級, 知識庫, 白袍人生學院
 audience: 想讓 AI 進入公司日常的主管、行政與營運人員
 url: https://1123junlin.com/2026/11/18/ai-daily-operations-dr-hao-november-2026/
-featured_image: /images/thumbs/2026-11-18-ai-daily-operations-dr-hao-november-2026.jpg
+featured_image: /images/thumbs/2026-11-18-ai-daily-operations-dr-hao-november-2026-p.jpg
 cover_fit: contain
 description: 參加白袍人生學院 11 月主題月線上講座「讓 AI 進入公司的日常」的心得：以終為始先把問題說清楚，用流程圖讓 AI 拆工作流、一路做到 L11，並先做資安分級、從一張試算表建立知識庫，再讓 AI 自己檢驗自己。
 ---

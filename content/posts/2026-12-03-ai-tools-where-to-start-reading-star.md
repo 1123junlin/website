@@ -4,7 +4,7 @@ slug: ai-tools-where-to-start-reading-star
 date: 2026-12-03T23:00:00+08:00
 category: 講座授課
 url: https://1123junlin.com/2026/12/03/ai-tools-where-to-start-reading-star/
-featured_image: /images/thumbs/2026-12-03-ai-tools-where-to-start-reading-star.jpg
+featured_image: /images/thumbs/2026-12-03-ai-tools-where-to-start-reading-star-p.jpg
 hero_image: /images/2026/12/1203-ai-newbie-cover.jpg
 hero_caption: 閱讀星世界｜AI 新手入門直播，主講 Rex、主持不小王子，2026 年 12 月 3 日
 description: 在閱讀星世界的線上直播，和不小王子一起陪 AI 新手從零開始：怎麼選第一個工具、第一句話怎麼問、AI 除了聊天還能做什麼，到現場示範做一個個人化 AI 助手。準備這場分享時我最想說的一句話是：AI 工具不用追完，先找到一件想解決的小事。

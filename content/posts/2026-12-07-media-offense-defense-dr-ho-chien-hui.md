@@ -6,7 +6,7 @@ category: 活動記錄
 tags: 白袍人生學院, 媒體攻防, 網路攻擊, 公關危機, 何建輝醫師, 自媒體經營
 audience: 經營自媒體、診所或個人品牌的醫師與醫療工作者，以及在幕後協助處理留言與公關的人
 url: https://1123junlin.com/2026/12/07/media-offense-defense-dr-ho-chien-hui/
-featured_image: /images/thumbs/2026-12-07-media-offense-defense-dr-ho-chien-hui.jpg
+featured_image: /images/2026/12/1207-media-cover.jpg
 hero_image: /images/2026/12/1207-media-dm.jpg
 hero_caption: 白袍人生學院 12 月主題月：12/7 何建輝醫師「媒體攻防武功祕笈」
 description: 白袍人生學院 12 月主題月第一堂，何建輝醫師談媒體攻防。我帶走兩個心得：遇到網路上的惡意攻擊，知所進退才能應對攻防；被攻擊時，先判斷對方針對的是事，還是人。
