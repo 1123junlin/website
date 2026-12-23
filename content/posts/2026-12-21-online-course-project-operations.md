@@ -65,7 +65,7 @@ description: 2026/12/21 參加 SENZFOR 企業成長平台主辦、Lulu 主講的
 
 ## 學到的第三件事：每個交付物，只能有一個 A
 
-![與 Lion 老獅說媒體學院 Doreen 同組，在課堂上一起看著表單討論](/images/2026/12/1221-course-ops-doreen.jpg "與 Lion 老獅說媒體學院 Doreen 同組交流")
+![與 Lion 老獅說媒體學院 Doreen 同組，在課堂上一起看著表單討論](/images/2026/12/1221-course-ops-doreen-v2.jpg "與 Lion 老獅說媒體學院 Doreen 同組交流")
 
 RACI 是我以前就聽過的工具，但這次動手填了一次，才真正懂它的重點。
 
