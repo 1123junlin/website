@@ -32,7 +32,7 @@ PAGE_ORDER = ["about", "services", "portfolio", "interview", "faq"]
 PORTRAIT = "/images/2026/07/20260711-ljl.png"
 # 文章改網址時，舊網址自動轉到新網址
 
-BRAND_LINKS = {"SENZFOR 企業成長平台": "https://senzfor.com/"}
+BRAND_LINKS = {"SENZFOR 企業成長平台": "https://senzfor.com/", "Doreen": "https://www.instagram.com/joning0924/"}
 def brand_link(t):
     for k, u in BRAND_LINKS.items():
         t = t.replace(k, f'<a href="{u}" target="_blank" rel="noopener">{k}</a>')
