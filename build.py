@@ -146,7 +146,7 @@ def zh_date(d):
     return f"{y}年{int(m)}月{int(dd)}日"
 
 # ---------- 版型 ----------
-def layout(title, desc, body, path, ld=None, image=None, og_type="website"):
+def layout(title, desc, body, path, ld=None, image=None, og_type="website", after_cta=""):
     full = f"{title}｜{NAME}" if title != NAME else NAME
     img = SITE + (image or PORTRAIT)
     nav = "".join(
@@ -168,7 +168,7 @@ def layout(title, desc, body, path, ld=None, image=None, og_type="website"):
             f'<h2>想合作、邀請演講，或聊聊 AI 應用？</h2>'
             f'<p>如果您想上節目接受訪談、討論 AI 應用開發、邀約講座課程，歡迎來信。</p>'
             f'<div class="btns center"><a class="btn btn-main" href="mailto:{EMAIL}">寄信聯絡</a><a class="btn btn-ghost" href="/services/">看服務項目</a></div>'
-            f'</div></section>'
+            f'</div></section>{after_cta}'
             f'<div class="foot-main"><div class="wrap foot-grid">'
             f'<div><a class="brand" href="/">JunLin<span>｜AI</span></a><p>白袍人生學院特助兼 AI 應用師。<br>把 AI 落地，變成真正能用的工具。</p></div>'
             f'<div><h3>網站導覽</h3><ul>{navlinks}</ul></div>'
@@ -769,6 +769,21 @@ EPISODES = [
     ("#018", "知覺優格創辦人－蕭子翔", "UHC4IbZKYEM"),
 ]
 
+# 放在「想合作、邀請演講…」聯絡區塊下方，只出現在訪談頁
+GUEST_INFO = """<section class="guest" id="guest"><div class="wrap">
+  <h2 class="eps-h">來賓受邀訪談說明</h2>
+  <dl class="guest-list">
+    <div><dt>合作方式</dt><dd>互惠合作，不提供車馬費及通告費</dd></div>
+    <div><dt>錄製時間</dt><dd>一般安排在平日晚上 7 點，假日時間可另行安排</dd></div>
+    <div><dt>錄製長度</dt><dd>錄製約 1.5 小時，剪輯輸出約 1 小時的影片</dd></div>
+    <div><dt>輸出規格</dt><dd>YouTube 影片 1 支、Reels 3 支</dd></div>
+    <div><dt>曝光平台</dt><dd><ul><li>AllPlayer Studio 官方 YouTube 頻道</li><li>AllPlayer Studio Instagram</li><li>俊燐個人 Instagram</li></ul></dd></div>
+    <div><dt>錄製地點</dt><dd><a href="https://maps.app.goo.gl/SxRnRzPTgZWQPG8d7" target="_blank" rel="noopener">AllPlayer Studio（Google 地圖）</a><br>台北市大安區通化街 143 巷 30 號</dd></div>
+    <div class="wide"><dt>交通資訊</dt><dd><ul><li>捷運信義安和站：步行約 10 分鐘，沿通化街直走，左轉進 143 巷</li><li>捷運六張犁站：步行約 13 分鐘</li><li>開車：基隆路二段一帶有停車場</li></ul></dd></div>
+  </dl>
+</div></section>
+"""
+
 def interview_page():
     links = [("官網", "https://www.allplayerstudio.com/"), ("Facebook", "https://www.facebook.com/AllPlayerStudio/"),
              ("Instagram", "https://www.instagram.com/allplayer_studio/")]
@@ -787,24 +802,12 @@ def interview_page():
     <ul class="show-links">{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in links)}</ul>
   </div>
 </section>
-<section class="guest" id="guest">
-  <h2 class="eps-h">來賓受邀訪談說明</h2>
-  <dl class="guest-list">
-    <div><dt>合作方式</dt><dd>互惠合作，不提供車馬費及通告費</dd></div>
-    <div><dt>錄製時間</dt><dd>一般安排在平日晚上 7 點，假日時間可另行安排</dd></div>
-    <div><dt>錄製長度</dt><dd>錄製約 1.5 小時，剪輯輸出約 1 小時的影片</dd></div>
-    <div><dt>輸出規格</dt><dd>YouTube 影片 1 支、Reels 3 支</dd></div>
-    <div><dt>曝光平台</dt><dd><ul><li>AllPlayer Studio 官方 YouTube 頻道</li><li>AllPlayer Studio Instagram</li><li>俊燐個人 Instagram</li></ul></dd></div>
-    <div><dt>錄製地點</dt><dd><a href="https://maps.app.goo.gl/SxRnRzPTgZWQPG8d7" target="_blank" rel="noopener">AllPlayer Studio（Google 地圖）</a><br>台北市大安區通化街 143 巷 30 號</dd></div>
-    <div class="wide"><dt>交通資訊</dt><dd><ul><li>捷運信義安和站：步行約 10 分鐘，沿通化街直走，左轉進 143 巷</li><li>捷運六張犁站：步行約 13 分鐘</li><li>開車：基隆路二段一帶有停車場</li></ul></dd></div>
-  </dl>
-</section>
 <section class="eps-sec">
   <h2 class="eps-h">SalesWhat 訪談節目</h2>
   <div class="eps">{eps}</div>
 </section>
 </div>"""
-    write("/interview/", layout("訪談", "賴俊燐（JunLin）擔任 AllPlayer Studio 品牌主持的 SalesWhat 訪談節目，與餐飲、社福、咖啡、藝術與品牌創辦人對談。", body, "/interview/"))
+    write("/interview/", layout("訪談", "賴俊燐（JunLin）擔任 AllPlayer Studio 品牌主持的 SalesWhat 訪談節目，與餐飲、社福、咖啡、藝術與品牌創辦人對談。", body, "/interview/", after_cta=GUEST_INFO))
 
 # ---------- 文章 ----------
 def faq_pairs(text):
