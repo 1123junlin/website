@@ -17,6 +17,9 @@ NAME = "JunLin｜AI"
 PERSON = "賴俊燐"
 EMAIL = "oth.1123junlin@gmail.com"
 DESC = "AI 應用師賴俊燐（JunLin），協助個人與企業把 AI 用進每天的工作：AI 教育訓練與企業內訓、客製 AI 工具與自動化流程、網站 SEO／AIEO 優化、企業 AI 導入，以及 1 對 1 AI 工具諮詢"
+# 首頁在搜尋結果顯示的標題與描述（社群分享仍用 NAME 與 DESC）
+HOME_SEO_TITLE = "JunLin 賴俊燐｜AI 應用師：AI 工具諮詢、企業內訓與自動化"
+HOME_SEO_DESC = "想用 AI，卻不知道從哪裡開始？AI 應用師賴俊燐（JunLin）從你的工作流程出發，提供 1 對 1 AI 工具諮詢（60 分鐘 NT$500）、企業內訓、客製自動化與網站 SEO／AIEO 優化。"
 SOCIAL = [
     ("Instagram", "https://www.instagram.com/lailai.rex/"),
     ("Facebook", "https://www.facebook.com/lai.ting.hao.857999/"),
@@ -49,12 +52,13 @@ REDIRECTS = {
     "/2026/10/16/short-video-ip-strategy-course-notes/": "/2026/10/15/short-video-ip-strategy-course-notes/",
 }
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-S07YZ40RES"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S07YZ40RES');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var me='';try{var q=new URLSearchParams(location.search).get('me');if(q==='1')localStorage.setItem('ga_me','1');if(q==='0')localStorage.removeItem('ga_me');me=localStorage.getItem('ga_me')||''}catch(e){}
+gtag('js',new Date());gtag('config','G-S07YZ40RES',me?{traffic_type:'internal'}:{});</script>
 <script>(function(){function ev(n,p){gtag('event',n,p||{})}
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;var s=t.closest('summary');
 if(s){var d=s.parentNode;if(d.open)return;if(s.classList.contains('nav-toggle'))ev('menu_open');else if(!s.closest('.toc'))ev('faq_click',{faq_question:s.innerText.trim().slice(0,100)});return}
 var a=t.closest('a[href]');if(!a)return;var p={link_text:(a.innerText||a.getAttribute('aria-label')||'').trim().replace(/\\s+/g,' ').slice(0,100),link_url:a.href};
-ev('link_click',p);if(/instagram\\.com/.test(a.href))ev('ig_click',p)},true);
+ev('link_click',p);if(/^mailto:/.test(a.href)&&a.closest('#ai-tool-consult'))ev('consult_booking',p);else if(/#ai-tool-consult$/.test(a.href))ev('consult_entry',p);if(/instagram\\.com/.test(a.href))ev('ig_click',p)},true);
 [30,60,180].forEach(function(s){setTimeout(function(){ev('time_on_page',{seconds:s})},s*1000)});
 var done={};window.addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight,pc=m<=0?100:scrollY/m*100;
 [25,50,75,100].forEach(function(x){if(!done[x]&&pc>=x-0.5){done[x]=1;ev('scroll_depth',{percent:x})}})},{passive:true})})();</script>"""
@@ -146,7 +150,7 @@ def zh_date(d):
     return f"{y}年{int(m)}月{int(dd)}日"
 
 # ---------- 版型 ----------
-def layout(title, desc, body, path, ld=None, image=None, og_type="website", after_cta=""):
+def layout(title, desc, body, path, ld=None, image=None, og_type="website", after_cta="", seo_title=None, seo_desc=None):
     full = f"{title}｜{NAME}" if title != NAME else NAME
     img = SITE + (image or PORTRAIT)
     nav = "".join(
@@ -186,8 +190,8 @@ def layout(title, desc, body, path, ld=None, image=None, og_type="website", afte
 <meta charset="utf-8">
 {GA_TAG}
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(full)}</title>
-<meta name="description" content="{esc(desc)}">
+<title>{esc(seo_title or full)}</title>
+<meta name="description" content="{esc(seo_desc or desc)}">
 <link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{esc(full)}">
@@ -438,7 +442,7 @@ def home():
            "performer": {"@id": SITE + "/#person"}, "inLanguage": "zh-TW"}] if EVENT_LIVE else []),
           {"@context": "https://schema.org", "@type": "ItemList", "name": "最新文章", "itemListElement": [
               {"@type": "ListItem", "position": i + 1, "url": SITE + q["path"], "name": q["title"]} for i, q in enumerate(posts[:6])]}]
-    write("/", layout(NAME, DESC, body, "/", ld))
+    write("/", layout(NAME, DESC, body, "/", ld, seo_title=HOME_SEO_TITLE, seo_desc=HOME_SEO_DESC))
 
 # ---------- 一般頁面 ----------
 SERVICES = [
@@ -865,9 +869,21 @@ def cite_section(p):
 
 CITE_JS = """<script>document.querySelectorAll('.cite-copy').forEach(function(b){b.addEventListener('click',function(){var t=b.closest('.cite-row').querySelector('.cite-value').textContent;function ok(){b.textContent='已複製';setTimeout(function(){b.textContent='複製'},1600)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}})})</script>"""
 
+def consult_box(p):
+    """文末的 AI 工具諮詢入口：文章 front matter 有 consult_title 才顯示"""
+    if not p.get("consult_title"):
+        return ""
+    return (f'<aside class="post-consult" aria-label="AI 工具諮詢"><p class="pc-t">{esc(p["consult_title"])}</p>'
+            f'<p>{esc(p["consult_text"])}</p>'
+            f'<p class="pc-m">1 對 1 AI 工具諮詢｜60 分鐘 NT$500</p>'
+            f'<a class="btn btn-main" href="/services/#ai-tool-consult">看 AI 工具諮詢</a></aside>')
+
 def post(p):
     feat = p.get("featured_image", "").replace("https://1123junlin.com/wp-content/uploads/", "/images/")
     content = faq_accordion(md(p["body"]))
+    box = consult_box(p)
+    ref = re.search(r'<h2 id="[^"]*">參考來源', content)
+    shown = content[:ref.start()] + box + content[ref.start():] if box and ref else content + box
     tags = split_list(p.get("tags"))
     tagrow = f'<ul class="post-tags" aria-label="文章標籤">{"".join(f"<li>{esc(t)}</li>" for t in tags)}</ul>' if tags else ""
     aud = f'<p class="meta aud">對象：{esc(p["audience"])}</p>' if p.get("audience") else ""
@@ -884,7 +900,7 @@ def post(p):
 <p class="meta"><time datetime="{p["date"]}">{zh_date(p["d"])}</time>{upd}<span class="tag">{esc(p.get("category",""))}</span>　作者 <a href="/about/" rel="author">{PERSON}（JunLin）</a></p>
 {aud}</header>
 <div class="post-top">{summary}{tocbox}</div>{hero}
-<article class="prose">{content}{cite_section(p)}</article>{CITE_JS}
+<article class="prose">{shown}{cite_section(p)}</article>{CITE_JS}
 <aside class="author" aria-label="作者介紹">
 <img src="{PORTRAIT}" alt="{PERSON}（JunLin）" loading="lazy">
 <div><p class="author-h">作者　<a href="/about/" rel="author">{PERSON}（JunLin）</a></p>
@@ -913,7 +929,8 @@ def post(p):
     if qa:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]})
-    write(p["path"], layout(p["title"], p.get("description", DESC), body, p["path"], ld, p.get("share_image") or img, "article"))
+    write(p["path"], layout(p["title"], p.get("description", DESC), body, p["path"], ld, p.get("share_image") or img, "article",
+                            seo_title=p.get("seo_title"), seo_desc=p.get("seo_description")))
 
 CAT_INFO = {
     "活動記錄": ("EVENTS", "課程、講座與活動的心得紀錄"),

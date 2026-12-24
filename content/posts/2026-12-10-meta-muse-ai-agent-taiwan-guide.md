@@ -10,6 +10,8 @@ featured_image: /images/2026/12/1210-muse-cover.jpg
 hero_image: /images/2026/12/1210-muse-cover.jpg
 hero_caption: Meta Muse 於 2026 年 12 月 10 日在台灣上線
 description: Meta 個人 AI 代理 Muse 於 2026 年 12 月 10 日在台灣上線。本文整理 Muse 是什麼、能做什麼、台灣可用的 11 家合作服務、免費與付費方案（強力 NT$650、極致 NT$3,300）、與 ChatGPT 等聊天型 AI 和 n8n 等自動化工具的比較，以及醫師與診所使用時的隱私注意事項。
+consult_title: 不確定 Muse 適不適合你？
+consult_text: 每個人的工作不同，適合的 AI 工具也不一樣。我們可以用一小時，從你現在的工作流程看起，再挑出真正用得上的工具。
 ---
 
 2026 年 12 月 10 日，Meta 的個人 AI 代理 **Muse** 正式在台灣上線。

@@ -10,6 +10,8 @@ featured_image: /images/2026/12/1207-media-cover.jpg
 hero_image: /images/2026/12/1207-media-dm.jpg
 hero_caption: 白袍人生學院 12 月主題月：12/7 何建輝醫師「媒體攻防武功祕笈」
 description: 白袍人生學院 12 月主題月第一堂，何建輝醫師談媒體攻防。我帶走兩個心得：遇到網路上的惡意攻擊，知所進退才能應對攻防；被攻擊時，先判斷對方針對的是事，還是人。
+consult_title: 自媒體日常，AI 也能幫忙
+consult_text: 整理留言、彙整資料、準備內容，這些幕後工作都很花時間。我們可以用一小時，一起看看哪些步驟適合交給 AI，哪些仍該由人判斷。
 ---
 
 今晚十點，白袍人生學院 12 月主題月的第一堂線上講堂開始。講者是[何建輝醫師](https://www.facebook.com/drchestho/?locale=zh_TW)，題目叫「媒體攻防武功祕笈」。

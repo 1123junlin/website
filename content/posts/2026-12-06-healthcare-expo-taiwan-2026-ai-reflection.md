@@ -10,6 +10,8 @@ featured_image: /images/thumbs/2026-12-06-healthcare-expo-taiwan-2026-ai-reflect
 hero_image: /images/2026/12/1206-expo-selfie.jpg
 hero_caption: 2026 年 12 月 6 日，台灣醫療科技展最後一天，南港展覽館一館主入口
 description: 2026 台灣醫療科技展最後一天，我沿著三條主軸看展：AI 衛教、生命徵象的即時量測與傳遞、影像視覺與 AI 的結合。從科技業 PM 走到醫療教育的幕後，我在展場裡最大的體會是：AI 真正的價值，不是取代人，而是讓醫療更早看見人。
+consult_title: 也想讓 AI 進到你的日常工作？
+consult_text: 展場上的 AI 很多，回到自己的工作，常常不知道從哪一步開始。我們可以用一小時，一起看看你每天的流程，找出適合交給 AI 的環節。
 ---
 
 今天是台灣醫療科技展的最後一天，我一個人到南港展覽館一館看展。
