@@ -787,6 +787,18 @@ def interview_page():
     <ul class="show-links">{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in links)}</ul>
   </div>
 </section>
+<section class="guest" id="guest">
+  <h2 class="eps-h">來賓受邀訪談說明</h2>
+  <dl class="guest-list">
+    <div><dt>合作方式</dt><dd>互惠合作，不提供車馬費及通告費</dd></div>
+    <div><dt>錄製時間</dt><dd>一般安排在平日晚上 7 點，假日時間可另行安排</dd></div>
+    <div><dt>錄製長度</dt><dd>錄製約 1.5 小時，剪輯輸出約 1 小時的影片</dd></div>
+    <div><dt>輸出規格</dt><dd>YouTube 影片 1 支、Reels 3 支</dd></div>
+    <div><dt>曝光平台</dt><dd><ul><li>AllPlayer Studio 官方 YouTube 頻道</li><li>AllPlayer Studio Instagram</li><li>俊燐個人 Instagram</li></ul></dd></div>
+    <div><dt>錄製地點</dt><dd><a href="https://maps.app.goo.gl/SxRnRzPTgZWQPG8d7" target="_blank" rel="noopener">AllPlayer Studio（Google 地圖）</a><br>台北市大安區通化街 143 巷 30 號</dd></div>
+    <div class="wide"><dt>交通資訊</dt><dd><ul><li>捷運信義安和站：步行約 10 分鐘，沿通化街直走，左轉進 143 巷</li><li>捷運六張犁站：步行約 13 分鐘</li><li>開車：基隆路二段一帶有停車場</li></ul></dd></div>
+  </dl>
+</section>
 <section class="eps-sec">
   <h2 class="eps-h">SalesWhat 訪談節目</h2>
   <div class="eps">{eps}</div>
