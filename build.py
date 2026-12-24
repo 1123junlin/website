@@ -780,6 +780,7 @@ GUEST_INFO = """<section class="guest" id="guest"><div class="wrap">
     <div><dt>曝光平台</dt><dd><ul><li><a href="https://www.youtube.com/@allplayer282" target="_blank" rel="noopener">AllPlayer Studio 官方 YouTube 頻道</a></li><li><a href="https://www.instagram.com/allplayer_studio/" target="_blank" rel="noopener">AllPlayer Studio Instagram</a></li><li><a href="https://www.instagram.com/lailai.rex/" target="_blank" rel="noopener">俊燐個人 Instagram</a></li></ul></dd></div>
     <div><dt>錄製地點</dt><dd><a href="https://maps.app.goo.gl/SxRnRzPTgZWQPG8d7" target="_blank" rel="noopener">AllPlayer Studio（Google 地圖）</a><br>台北市大安區通化街 143 巷 30 號</dd></div>
     <div class="wide"><dt>交通資訊</dt><dd><ul><li>捷運信義安和站：步行約 10 分鐘，沿通化街直走，左轉進 143 巷</li><li>捷運六張犁站：步行約 13 分鐘</li><li>開車：基隆路二段一帶有停車場</li></ul></dd></div>
+    <div class="wide"><dt>訪綱說明</dt><dd><ol><li>簡單自我介紹或公司介紹</li><li>分享職涯經歷</li><li>自己的小故事</li><li>想分享給大家的好康</li></ol><p>放心，Rex 具有 15 年以上的演講、主持或訪談經歷，會順利地引導你。</p></dd></div>
   </dl>
 </div></section>
 """
