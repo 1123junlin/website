@@ -200,7 +200,8 @@ def layout(title, desc, body, path, ld=None, image=None, og_type="website", afte
 <meta property="og:image" content="{img}">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
@@ -211,7 +212,7 @@ def layout(title, desc, body, path, ld=None, image=None, og_type="website", afte
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="/">JunLin<span>｜AI</span></a>
+<a class="brand has-logo" href="/"><img src="/assets/logo.png" alt="" width="38" height="38">JunLin<span>｜AI</span></a>
 <nav class="nav-desk" aria-label="主選單"><ul>{nav}</ul></nav>
 <a class="head-cta" href="#contact">聯絡合作</a>
 <details class="nav"><summary class="nav-toggle">選單</summary><ul>{nav}</ul></details>

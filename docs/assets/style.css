@@ -31,6 +31,8 @@ a:hover{color:var(--sora)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:.06em}
 .brand span{color:var(--sora);font-weight:500}
+.brand.has-logo{display:inline-flex;align-items:center;white-space:nowrap}
+.brand.has-logo img{width:38px;height:38px;margin-right:9px;flex:none}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;gap:26px}
 .nav a{color:var(--ink);text-decoration:none;font-size:15px}
 .nav a:hover,.nav a[aria-current=page]{color:var(--sora)}
