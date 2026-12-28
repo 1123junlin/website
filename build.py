@@ -50,6 +50,10 @@ REDIRECTS = {
     "/2026/08/30/ent33-3/": "/2026/08/30/ai-digital-moat-workshop/",
     "/2026/09/02/從科技業看-dyson-camerajet：當-ai-從提醒走向執行，智慧牙刷正/": "/2026/09/02/dyson-camerajet-ai-toothbrush/",
     "/2026/10/16/short-video-ip-strategy-course-notes/": "/2026/10/15/short-video-ip-strategy-course-notes/",
+    "/2026/07/25/google-business-profile-course-review/comment-page-1/": "/2026/07/25/google-business-profile-course-review/",
+    "/2026/08/30/ai-digital-moat-workshop/comment-page-1/": "/2026/08/30/ai-digital-moat-workshop/",
+    "/category/知識觀點/": "/blog/",
+    "/contact/": "/#contact",
 }
 GA_TAG = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-S07YZ40RES"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}var me='';try{var q=new URLSearchParams(location.search).get('me');if(q==='1')localStorage.setItem('ga_me','1');if(q==='0')localStorage.removeItem('ga_me');me=localStorage.getItem('ga_me')||''}catch(e){}
