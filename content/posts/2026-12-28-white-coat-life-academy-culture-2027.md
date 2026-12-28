@@ -6,7 +6,7 @@ category: 知識觀點
 tags: 白袍人生學院, 團隊文化, 共好, 共學, 心理安全感, 2027 會員, 醫師職涯
 audience: 醫師、中醫師與牙醫師，以及想了解白袍人生學院的人
 url: https://1123junlin.com/2026/12/28/white-coat-life-academy-culture-2027/
-featured_image: /images/2026/11/1128-appreciation-group.jpg
+featured_image: /images/thumbs/2026-12-28-white-coat-life-academy-culture-2027.jpg
 hero_image: /images/2026/11/1128-appreciation-group.jpg
 hero_caption: 2026 白袍人生學院感謝祭，會員醫師們的大合照
 description: 從科技業三小時的部門會議，到白袍人生學院團隊一起想著怎麼解決問題。這篇記下我在白院工作半年多，看見「共好、共學」如何真的成為文化，也介紹 2027 白袍人生學院會員計畫。
